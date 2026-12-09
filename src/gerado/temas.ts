@@ -166,7 +166,7 @@ export const TEMAS: Record<string, TemaCompilado> = {
      "menu"
     ],
     "html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item%",
-    "margin: 2px 8px !important;"
+    "margin: 2px 8px !important; width: calc(100% - 16px) !important; box-sizing: border-box !important; justify-content: flex-start !important;"
    ],
    [
     [
@@ -419,7 +419,7 @@ export const TEMAS: Record<string, TemaCompilado> = {
      "menu"
     ],
     "html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item%",
-    "margin: 2px 8px !important;"
+    "margin: 2px 8px !important; width: calc(100% - 16px) !important; box-sizing: border-box !important; justify-content: flex-start !important;"
    ],
    [
     [
@@ -490,6 +490,13 @@ export const TEMAS: Record<string, TemaCompilado> = {
     ],
     "html[data-bct] .%Menu.Item%.gpfocus, html[data-bct] .%MenuJ.Item%.gpfocus",
     "background: var(--bct-superficie) !important; box-shadow: inset 0 0 0 3px var(--bct-foco) !important;"
+   ],
+   [
+    [
+     "menu"
+    ],
+    "html[data-bct] .%Menu.Icone%, html[data-bct] .%MenuJ.Icone%",
+    "background: var(--bct-ic, var(--bct-foco)) !important;"
    ]
   ]
  },
@@ -657,7 +664,7 @@ export const TEMAS: Record<string, TemaCompilado> = {
      "menu"
     ],
     "html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item%",
-    "margin: 2px 8px !important;"
+    "margin: 2px 8px !important; width: calc(100% - 16px) !important; box-sizing: border-box !important; justify-content: flex-start !important;"
    ],
    [
     [
@@ -735,6 +742,244 @@ export const TEMAS: Record<string, TemaCompilado> = {
     ],
     "html[data-bct] .%Menu.Item%.%Menu.Ativo% .%Menu.Rotulo%, html[data-bct] .%MenuJ.Item%.%MenuJ.Ativo% .%MenuJ.Rotulo%",
     "font-weight: 600 !important;"
+   ]
+  ]
+ },
+ "prisma": {
+  "meta": {
+   "nome": "Prisma",
+   "referencia": "Tema próprio (vidro flutuante)",
+   "descricao": "Painéis de vidro flutuando sobre a arte do jogo, manchas de cor rosa, roxa e azul, cantos bem arredondados e foco em pílula branca.",
+   "fonte": "inter",
+   "vars": {
+    "--bct-fundo": "#0d0b1f",
+    "--bct-superficie": "rgba(42, 36, 80, 0.72)",
+    "--bct-superficie-2": "#221d45",
+    "--bct-texto": "#ffffff",
+    "--bct-texto-2": "#b9b3d9",
+    "--bct-destaque": "#ff4f9a",
+    "--bct-foco": "#ffffff",
+    "--bct-foco-largura": "3px",
+    "--bct-raio-capa": "22px",
+    "--bct-raio-botao": "999px",
+    "--bct-raio-painel": "26px",
+    "--bct-sombra-foco": "0 0 28px rgba(255, 120, 200, 0.55)",
+    "--bct-escala-capa-foco": "1.06",
+    "--bct-hero-escurecer": "linear-gradient(90deg, rgba(13, 11, 31, 0.85) 0%, rgba(13, 11, 31, 0.2) 70%)",
+    "--bct-botao-foco-fundo": "#ffffff",
+    "--bct-botao-foco-texto": "#17122c",
+    "--bct-rodape": "rgba(30, 26, 60, 0.8)",
+    "--bct-aba-sel-fundo": "#ffffff",
+    "--bct-aba-sel-texto": "#17122c",
+    "--bct-rotulo-tamanho": "24px",
+    "--bct-rotulo-peso": "800",
+    "--bct-rotulo-espaco": "0"
+   }
+  },
+  "regras": [
+   [
+    [
+     "sp",
+     "menu",
+     "qam"
+    ],
+    "html[data-bct]",
+    "--bct-texto-3: color-mix(in srgb, var(--bct-texto-2) 70%, var(--bct-fundo));"
+   ],
+   [
+    [
+     "sp",
+     "menu",
+     "qam"
+    ],
+    "html[data-bct] body",
+    "background-color: var(--bct-fundo); color: var(--bct-texto);"
+   ],
+   [
+    [
+     "sp",
+     "menu",
+     "qam"
+    ],
+    ".DialogButton",
+    "border-radius: var(--bct-raio-botao);"
+   ],
+   [
+    [
+     "sp",
+     "menu",
+     "qam"
+    ],
+    ".DialogButton.gpfocus, .DialogButton:focus",
+    "background: var(--bct-botao-foco-fundo); color: var(--bct-botao-foco-texto); box-shadow: 0 0 0 var(--bct-foco-largura) var(--bct-foco);"
+   ],
+   [
+    [
+     "sp"
+    ],
+    ".%Rodape.Barra%",
+    "background: var(--bct-rodape); backdrop-filter: none;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    ".%Capa.Caixa%, .%Capa.Caixa% img, .%Capa.Fundo%",
+    "border-radius: var(--bct-raio-capa);"
+   ],
+   [
+    [
+     "sp"
+    ],
+    ".%Carrossel.Midia%, .%Carrossel.Midia% img",
+    "border-radius: var(--bct-raio-capa);"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .gpfocus .%Capa.Caixa%, html[data-bct] .%Capa.Caixa%.gpfocus, html[data-bct] .%Capa.Caixa%.Focusable:focus, html[data-bct] .gpfocus .%Carrossel.Midia%, html[data-bct] .%Carrossel.Midia%.gpfocus",
+    "box-shadow: 0 0 0 var(--bct-foco-largura) var(--bct-foco), var(--bct-sombra-foco); outline: none;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct-fx=\"min\"] .gpfocus .%Capa.Caixa%, html[data-bct-fx=\"min\"] .%Capa.Caixa%.gpfocus, html[data-bct-fx=\"min\"] .%Capa.Caixa%.Focusable:focus, html[data-bct-fx=\"min\"] .gpfocus .%Carrossel.Midia%",
+    "box-shadow: 0 0 0 var(--bct-foco-largura) var(--bct-foco);"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "@keyframes bct-pulso",
+    "0%, 100% { opacity: 1; }\n  50% { opacity: 0.3; }"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct-fx=\"pulso\"] .gpfocus .%Capa.Caixa%::after, html[data-bct-fx=\"pulso\"] .gpfocus .%Carrossel.Midia%::after",
+    "content: \"\"; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 14px 2px var(--bct-foco); animation: bct-pulso 2.4s ease-in-out infinite;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    ".%Carrossel.Rotulo%",
+    "font-size: calc(var(--bct-rotulo-tamanho) * var(--bct-escala-texto)); font-weight: var(--bct-rotulo-peso); letter-spacing: var(--bct-rotulo-espaco); color: var(--bct-texto);"
+   ],
+   [
+    [
+     "sp"
+    ],
+    ".%Abas.Aba%.%Abas.Selecionada%",
+    "color: var(--bct-aba-sel-texto); background: var(--bct-aba-sel-fundo); border-radius: var(--bct-raio-botao);"
+   ],
+   [
+    [
+     "sp"
+    ],
+    ".%Hero.Fundo%::after",
+    "content: \"\"; position: absolute; inset: 0; pointer-events: none; background: var(--bct-hero-escurecer);"
+   ],
+   [
+    [
+     "qam"
+    ],
+    ".%Qam.Aba%.%Qam.Selecionada%",
+    "background: var(--bct-aba-sel-fundo); color: var(--bct-aba-sel-texto); border-radius: var(--bct-raio-painel);"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct-hp] .%Topo.Barra%",
+    "display: none !important;"
+   ],
+   [
+    [
+     "menu"
+    ],
+    "html[data-bct] .%Menu.Painel%::before, html[data-bct] .%MenuJ.Painel%::before",
+    "content: var(--bct-usuario, \"\"); position: absolute; top: 18px; left: 16px; right: 10px; height: 44px; padding-left: 54px; display: flex; align-items: center; font-size: 17px; font-weight: 700; color: var(--bct-texto); background: var(--bct-avatar, none) left center / 44px 44px no-repeat; border-radius: 22px;"
+   ],
+   [
+    [
+     "menu"
+    ],
+    "html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item%",
+    "margin: 2px 8px !important; width: calc(100% - 16px) !important; box-sizing: border-box !important; justify-content: flex-start !important;"
+   ],
+   [
+    [
+     "menu"
+    ],
+    "html[data-bct] .%Menu.Ponto%, html[data-bct] .%MenuJ.Ponto%",
+    "display: none !important;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Biblioteca.Raiz%",
+    "background: radial-gradient(60% 70% at 0% 100%, rgba(255, 60, 140, 0.35) 0%, rgba(255, 60, 140, 0) 70%), radial-gradient(50% 60% at 100% 0%, rgba(140, 80, 255, 0.3) 0%, rgba(140, 80, 255, 0) 70%), radial-gradient(40% 50% at 20% 100%, rgba(40, 140, 255, 0.3) 0%, rgba(40, 140, 255, 0) 70%), #0d0b1f;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba%",
+    "background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05)); color: rgba(255, 255, 255, 0.85); border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14);"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba%.%Paginas.Sel%",
+    "background: #fff; color: #17122c; border-color: #fff;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Biblioteca.Raiz% .%Paginas.Titulo%",
+    "text-transform: none; font-weight: 800;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Biblioteca.Raiz% .abasbc-grupo",
+    "font-weight: 700; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.7);"
+   ],
+   [
+    [
+     "menu"
+    ],
+    "html[data-bct] .%Menu.Painel%, html[data-bct] .%MenuJ.Painel%",
+    "background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 60%), rgba(24, 20, 50, 0.94) !important; margin: 12px !important; height: calc(100% - 24px) !important; border-radius: 26px !important; border: 1px solid rgba(255, 255, 255, 0.16) !important;"
+   ],
+   [
+    [
+     "menu"
+    ],
+    "html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item%",
+    "border-radius: 18px !important; color: rgba(255, 255, 255, 0.85) !important;"
+   ],
+   [
+    [
+     "menu"
+    ],
+    "html[data-bct] .%Menu.Item%.gpfocus, html[data-bct] .%MenuJ.Item%.gpfocus",
+    "background: #fff !important; color: #17122c !important; box-shadow: 0 0 14px rgba(255, 120, 200, 0.5) !important;"
+   ],
+   [
+    [
+     "menu"
+    ],
+    "html[data-bct] .%Menu.Item%.gpfocus .%Menu.Rotulo%, html[data-bct] .%Menu.Item%.gpfocus .%Menu.Icone%, html[data-bct] .%MenuJ.Item%.gpfocus .%MenuJ.Rotulo%, html[data-bct] .%MenuJ.Item%.gpfocus .%MenuJ.Icone%",
+    "color: #17122c !important; font-weight: 700 !important;"
    ]
   ]
  }

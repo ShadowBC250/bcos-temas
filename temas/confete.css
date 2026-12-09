@@ -53,3 +53,9 @@ html[data-bct] .%Menu.Item%.gpfocus, html[data-bct] .%MenuJ.Item%.gpfocus {
   background: var(--bct-superficie) !important;
   box-shadow: inset 0 0 0 3px var(--bct-foco) !important;
 }
+
+/* Cada ícone com a cor do botão equivalente da barra da Home (a cor vem de --bct-ic, posta por src/home/menu.ts) */
+html[data-bct] .%Menu.Icone%, html[data-bct] .%MenuJ.Icone% {
+  background: var(--bct-ic, var(--bct-foco)) !important;
+}
+

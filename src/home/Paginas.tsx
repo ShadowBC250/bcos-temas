@@ -16,10 +16,12 @@ import { Focusable } from "@decky/ui";
 import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
 import { Avatar, Botao, Capa, Hero, esconder, focar, horas, quando, useFocoInicial, useRelogio } from "./Home";
 import { Ic } from "./icones";
+import { JanelaAtualizar, textoOpcao } from "./Atualizar";
+import { InfoUpdate, useUpdate } from "./nexo";
 import { Contexto, Jogo, Layout } from "./tipos";
 
-const COLUNAS: Record<Layout, number> = { ps5: 7, xbox: 6, switch: 6 };
-const JANELA_LINHAS: Record<Layout, number> = { ps5: 4, xbox: 5, switch: 4 };
+const COLUNAS: Record<Layout, number> = { ps5: 7, xbox: 6, switch: 6, prisma: 7 };
+const JANELA_LINHAS: Record<Layout, number> = { ps5: 4, xbox: 5, switch: 4, prisma: 4 };
 
 function linhas<T>(lista: T[], n: number): T[][] {
   const r: T[][] = [];
@@ -137,10 +139,13 @@ export function BibliotecaConsole({ ctx, todos, layout, focoInicial = 0 }: BibPr
 
 /* ================================================================ Página do jogo */
 type JogoProps = { ctx: Contexto; jogo: Jogo; layout: Layout; opcoesAbertas?: boolean };
-type Opcao = { ic: () => ReactNode; nome: string; desc: string; f: () => void };
+type Opcao = { ic: () => ReactNode; nome: string; desc: string; f: () => void; longo?: string };
 
-function opcoesDo(j: Jogo, a: Contexto["acoes"]): Opcao[] {
+function opcoesDo(j: Jogo, a: Contexto["acoes"], u?: InfoUpdate | null, atualizar?: () => void): Opcao[] {
+  // "Atualizar" só existe com a nexo-ponte e uma versão nova do Nexo para este jogo (fica em 1º).
+  const up: Opcao[] = u && atualizar ? [{ ic: Ic.baixar, nome: "Atualizar", desc: textoOpcao(u), f: atualizar, longo: `Atualizar (${textoOpcao(u)})` }] : [];
   return [
+    ...up,
     { ic: Ic.controle, nome: "Configurar controle", desc: "Botões e perfil deste jogo", f: () => a.controle(j) },
     { ic: Ic.ajustes, nome: "Propriedades", desc: "Inicialização, compatibilidade e atalho", f: () => a.propriedades(j) },
     { ic: Ic.trofeu, nome: "Conquistas", desc: "Seu progresso", f: () => a.conquistas(j) },
@@ -151,7 +156,7 @@ function opcoesDo(j: Jogo, a: Contexto["acoes"]): Opcao[] {
 }
 
 /** Painel de opções dentro da página (PS5 e Xbox). B fecha e volta ao botão que abriu. */
-function PainelOpcoes({ j, a, cls, fechar, cab }: { j: Jogo; a: Contexto["acoes"]; cls: string; fechar: () => void; cab?: boolean }) {
+function PainelOpcoes({ j, a, cls, fechar, cab, u, atualizar }: { j: Jogo; a: Contexto["acoes"]; cls: string; fechar: () => void; cab?: boolean; u?: InfoUpdate | null; atualizar?: () => void }) {
   return (
     <Focusable className={`bct-op ${cls}`} flow-children="column" onCancelButton={fechar} onCancelActionDescription="Fechar">
       {cab && (
@@ -160,7 +165,7 @@ function PainelOpcoes({ j, a, cls, fechar, cab }: { j: Jogo; a: Contexto["acoes"
           <div><b>{j.nome}</b><span>Gerenciar jogo</span></div>
         </div>
       )}
-      {opcoesDo(j, a).map((o, i) => (
+      {opcoesDo(j, a, u, atualizar).map((o, i) => (
         <Botao key={o.nome} cls={`bct-op-item bct-op-${i}`} onClick={o.f} desc="Abrir" inicial={i === 0}>
           <o.ic /><span className="bct-op-txt"><b>{o.nome}</b><small>{o.desc}</small></span>
         </Botao>
@@ -173,16 +178,30 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
   const hora = useRelogio();
   const a = ctx.acoes;
   const [aberto, setAberto] = useState(opcoesAbertas);
-  useFocoInicial(".bct-ps5-jogar, .bct-pjx-jogar, .bct-pjs-iniciar");
+  useFocoInicial(".bct-ps5-jogar, .bct-pjx-jogar, .bct-pjr-jogar, .bct-pjs-iniciar");
   const fechar = () => setAberto(false);
-  // Abriu: foco no 1º item do painel. Fechou (B): foco volta ao botão que abriu.
+  // Selo/opção "Atualizar" do Nexo (só com a nexo-ponte; ver nexo.ts e Atualizar.tsx).
+  const u = useUpdate(j.id);
+  // Guarda o update de quando a janela abriu: no fim, o estado relido não tem mais versão nova e a janela
+  // precisa continuar aberta para mostrar "Jogo atualizado".
+  const [janelaUp, setJanelaUp] = useState<InfoUpdate | null>(null);
+  const abrirUp = () => {
+    setJanelaUp(u);
+    setAberto(false);
+  };
+  const fecharUp = () => {
+    setJanelaUp(null);
+    focar(".bct-ps5-mais, .bct-pjx-bt-ger, .bct-pjr-mais, .bct-pjs-iniciar");
+  };
+  // Abriu: foco no 1º item do painel. Fechou (B): foco volta ao botão que abriu (não se abriu a janela de update).
   const jaAbriu = useRef(false);
   useEffect(() => {
     if (aberto) {
       jaAbriu.current = true;
       focar(".bct-op .bct-op-0");
-    } else if (jaAbriu.current) focar(".bct-ps5-mais, .bct-pjx-bt-ger");
+    } else if (jaAbriu.current && !janelaUp) focar(".bct-ps5-mais, .bct-pjx-bt-ger, .bct-pjr-mais");
   }, [aberto]);
+  const janela = janelaUp ? <JanelaAtualizar j={j} u={janelaUp} layout={layout} fechar={fecharUp} /> : null;
 
   if (layout === "xbox") {
     return (
@@ -209,7 +228,8 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
           <Botao cls="bct-pjx-cartao" onClick={() => a.propriedades(j)} desc="Abrir"><Ic.ajustes /><b>Propriedades</b><span>Inicialização e compatibilidade</span></Botao>
         </Focusable>
         {aberto && <div className="bct-op-veu" />}
-        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-xbox" fechar={fechar} cab />}
+        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-xbox" fechar={fechar} cab u={u} atualizar={abrirUp} />}
+        {janela}
       </div>
     );
   }
@@ -228,11 +248,39 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
           <div className="bct-pjs-sub"><span><Ic.relogio />{horas(j)}</span><span><Ic.calendario />{quando(j.ultimo)}</span></div>
           <Focusable className="bct-pjs-lista" flow-children="column">
             <Botao cls="bct-pjs-iniciar" onClick={() => a.jogar(j)} desc="Iniciar" inicial><Ic.jogar />Iniciar</Botao>
-            {opcoesDo(j, a).map((o, i) => (
-              <Botao key={o.nome} cls={`bct-pjs-op bct-op-${i}`} onClick={o.f} desc="Abrir"><o.ic />{o.nome}</Botao>
+            {opcoesDo(j, a, u, abrirUp).map((o, i) => (
+              <Botao key={o.nome} cls={`bct-pjs-op bct-op-${i}`} onClick={o.f} desc="Abrir"><o.ic />{o.longo ?? o.nome}</Botao>
             ))}
           </Focusable>
         </div>
+        {janela}
+      </div>
+    );
+  }
+
+  if (layout === "prisma") {
+    return (
+      <div className="bct-pj bct-pj-pr">
+        <Hero src={j.hero} cls="bct-pr-hero" />
+        <div className="bct-pjr-tinta" />
+        <div className="bct-pr-vidro bct-pr-status"><Ic.wifi /><span className="bct-pr-hora">{hora}</span></div>
+        <div className="bct-pr-vidro bct-pjr-ficha">
+          {j.logo ? <img src={j.logo} className="bct-pjr-logo" onError={esconder} /> : <div className="bct-pr-titulo">{j.nome}</div>}
+          {j.logo && <div className="bct-pjr-nome">{j.nome}</div>}
+          <Focusable className="bct-pr-acoes" flow-children="row">
+            <Botao cls="bct-pr-jogar bct-pjr-jogar" onClick={() => a.jogar(j)} desc="Jogar" inicial><Ic.jogar />Jogar</Botao>
+            <Botao cls="bct-pr-vidro bct-pr-mais bct-pjr-mais" onClick={() => setAberto(true)} desc="Opções"><Ic.pontos /></Botao>
+          </Focusable>
+        </div>
+        <Focusable className="bct-pjr-cartoes" flow-children="row">
+          <Botao cls="bct-pr-vidro bct-pjr-cartao" onClick={() => a.conquistas(j)} desc="Abrir"><b>{horas(j)}</b><span>Tempo de jogo</span></Botao>
+          <Botao cls="bct-pr-vidro bct-pjr-cartao" onClick={() => a.conquistas(j)} desc="Abrir"><b>{quando(j.ultimo)}</b><span>Última sessão</span></Botao>
+          <Botao cls="bct-pr-vidro bct-pjr-cartao" onClick={() => a.conquistas(j)} desc="Abrir"><b>Conquistas</b><span>Veja o seu progresso</span></Botao>
+          <Botao cls="bct-pr-vidro bct-pjr-cartao" onClick={() => a.propriedades(j)} desc="Abrir"><b>Propriedades</b><span>Inicialização e compatibilidade</span></Botao>
+        </Focusable>
+        {aberto && <div className="bct-op-veu" />}
+        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-pr" fechar={fechar} u={u} atualizar={abrirUp} />}
+        {janela}
       </div>
     );
   }
@@ -269,7 +317,8 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
         </Botao>
       </Focusable>
       {aberto && <div className="bct-op-veu" />}
-      {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-ps5" fechar={fechar} />}
+      {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-ps5" fechar={fechar} u={u} atualizar={abrirUp} />}
+      {janela}
     </div>
   );
 }

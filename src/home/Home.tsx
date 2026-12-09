@@ -14,6 +14,7 @@
 import { findSP, Focusable } from "@decky/ui";
 import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
 import { Ic } from "./icones";
+import { TEXTO_SELO, useUpdate } from "./nexo";
 import { Contexto, Jogo, Layout } from "./tipos";
 
 /**
@@ -105,10 +106,16 @@ export function Capa({ j }: { j: Jogo }) {
       {composta && <img src={j.hero} className="bct-hp-arte-fundo" onError={esconder} />}
       {composta && <img src={j.logo} className="bct-hp-arte-logo" onError={esconder} />}
       {!composta && j.capa && <img src={j.capa} className="bct-hp-arte-fundo bct-hp-arte-capa" onError={esconder} />}
+      <Selo id={j.id} />
     </div>
   );
 }
 
+/** Selo "Update" quando o Nexo (pela nexo-ponte) tem versão nova deste jogo. Sem a ponte, não desenha nada. */
+function Selo({ id }: { id: number }) {
+  const u = useUpdate(id);
+  return u ? <div className="bct-up" title={u.atual ? `${u.atual} → ${u.nova}` : u.nova}>{TEXTO_SELO}</div> : null;
+}
 
 export function Avatar({ src, cls }: { src: string | null; cls: string }) {
   return <div className={cls}>{src ? <img src={src} onError={esconder} /> : <Ic.usuario />}</div>;
@@ -126,6 +133,7 @@ export function HomeConsole({ ctx, layout, focoInicial = 0, aoFocar }: Props) {
   const p = { ctx, foco, setFoco, hora, j, n };
   if (layout === "xbox") return <Xbox {...p} />;
   if (layout === "switch") return <Switch {...p} />;
+  if (layout === "prisma") return <Prisma {...p} />;
   return <Ps5 {...p} />;
 }
 
@@ -307,6 +315,62 @@ function Switch(p: P) {
             <span className="bct-sw-bt-nome">{d.nome}</span>
           </Focusable>
         ))}
+      </Focusable>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ Prisma (próprio: vidro flutuante) */
+/*
+ * Ilhas de "vidro" flutuando sobre a arte do jogo: doca vertical à esquerda, jogo em destaque, prateleira
+ * "Continuar jogando" embaixo e status em pílula no canto. O vidro é imitado (gradiente + borda clara), sem
+ * backdrop-filter, para não pesar na BC-250.
+ */
+function Prisma(p: P) {
+  const { ctx, hora, j, n } = p;
+  const a = ctx.acoes;
+  return (
+    <div className="bct-hp bct-pr">
+      <Hero src={j?.hero ?? ""} cls="bct-pr-hero" />
+      <div className="bct-pr-tinta" />
+      <div className="bct-pr-vidro bct-pr-status">
+        <Ic.wifi /><span className="bct-pr-hora">{hora}</span><Avatar src={ctx.avatar} cls="bct-pr-avatar" />
+      </div>
+      <Focusable className="bct-pr-nav" flow-children="row">
+      <Focusable className="bct-pr-vidro bct-pr-doca" flow-children="column">
+        <Botao cls="bct-pr-ic bct-on" onClick={() => focar(".bct-pr .bct-hp-item.bct-sel")} desc="Início"><Ic.casa /></Botao>
+        <Botao cls="bct-pr-ic" onClick={a.biblioteca} desc="Biblioteca"><Ic.grade /></Botao>
+        <Botao cls="bct-pr-ic" onClick={a.loja} desc="Loja"><Ic.sacola /></Botao>
+        <Botao cls="bct-pr-ic" onClick={a.pesquisar} desc="Pesquisar"><Ic.lupa /></Botao>
+        <i className="bct-pr-sep" />
+        <Botao cls="bct-pr-ic" onClick={a.amigos} desc="Amigos"><Ic.pessoas /></Botao>
+        <Botao cls="bct-pr-ic" onClick={a.midia} desc="Mídia"><Ic.imagem /></Botao>
+        <Botao cls="bct-pr-ic" onClick={a.configuracoes} desc="Configurações"><Ic.engrenagem /></Botao>
+        <i className="bct-pr-sep" />
+        <Botao cls="bct-pr-ic" onClick={a.energia} desc="Energia"><Ic.energia /></Botao>
+      </Focusable>
+      <Focusable className="bct-pr-col" flow-children="column">
+      {j && (
+        <div className="bct-pr-destaque" key={"d" + j.id}>
+          {j.logo ? <img src={j.logo} className="bct-pr-logo" onError={esconder} /> : <div className="bct-pr-titulo">{j.nome}</div>}
+          <div className="bct-pr-selos">
+            <span className="bct-pr-vidro"><Ic.relogio />{horas(j)}</span>
+            <span className="bct-pr-vidro"><Ic.calendario />{quando(j.ultimo)}</span>
+          </div>
+          <Focusable className="bct-pr-acoes" flow-children="row">
+            <Botao cls="bct-pr-jogar" onClick={() => a.jogar(j)} desc="Jogar"><Ic.jogar />Jogar</Botao>
+            <Botao cls="bct-pr-vidro bct-pr-mais" onClick={() => a.detalhes(j)} desc="Detalhes"><Ic.pontos /></Botao>
+          </Focusable>
+        </div>
+      )}
+      {!j && <div className="bct-pr-destaque"><div className="bct-pr-titulo">Biblioteca de jogos</div></div>}
+      <div className="bct-pr-vidro bct-pr-prateleira">
+        <div className="bct-pr-prat-cab"><span>Continuar jogando</span><span>{n} jogos</span></div>
+        <div className="bct-pr-janela">
+          <Fila p={p} cls="bct-pr-fila" rotulo="dentro" extra={<div className="bct-hp-bib"><Ic.biblioteca /><span>Ver toda a biblioteca</span></div>} />
+        </div>
+      </div>
+      </Focusable>
       </Focusable>
     </div>
   );

@@ -198,4 +198,55 @@ export const CSS_HOME = String.raw`
 .bct-sw-bt-nome { position: absolute; left: 50%; top: calc(100% + 1.6vh); transform: translateX(-50%); white-space: nowrap;
   font-size: 1.9vh; font-weight: 700; color: var(--bct-texto, #333); opacity: 0; transition: opacity .15s; pointer-events: none; }
 .bct-sw-bt.gpfocus .bct-sw-bt-nome { opacity: 1; }
+
+/* ---------------------------------------------------------------- Prisma: vidro flutuante (imitado, sem blur) */
+.bct-pr { background: #0d0b1f; }
+.bct-pr-nav, .bct-pr-col { position: absolute; inset: 0; }
+.bct-pr-vidro { position: absolute; border-radius: 3.1vh;
+  background: linear-gradient(155deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.07) 40%, rgba(255,255,255,.05) 100%), rgba(30,26,60,.55);
+  box-shadow: inset 0 .12vh 0 rgba(255,255,255,.28), inset 0 0 0 .12vh rgba(255,255,255,.10), 0 2.1vh 5.9vh rgba(0,0,0,.45); }
+.bct-pr-hero { position: absolute; inset: 0; }
+.bct-pr-hero .bct-hp-hero-img { object-position: 50% 30%; }
+.bct-pr-tinta { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 70% at 8% 85%, rgba(255,60,140,.5), transparent 70%), radial-gradient(45% 55% at 18% 95%, rgba(40,140,255,.5), transparent 70%),
+    radial-gradient(50% 60% at 95% 10%, rgba(140,80,255,.3), transparent 70%), linear-gradient(90deg, rgba(13,11,31,.9) 0%, rgba(13,11,31,.5) 45%, rgba(13,11,31,.2) 100%); }
+.bct-pr-doca { left: 1.7vw; top: 50%; transform: translateY(-50%); width: 8.8vh; padding: 1.7vh 0; display: flex; flex-direction: column; align-items: center; gap: 1.2vh; border-radius: 4.7vh; }
+.bct-pr-ic { width: 5.9vh; height: 5.9vh; border-radius: 50%; display: grid; place-items: center; color: rgba(255,255,255,.8); transition: transform .12s, background .12s; }
+.bct-pr-ic .bct-ic { width: 2.9vh; height: 2.9vh; }
+.bct-pr-ic.bct-on { background: rgba(255,255,255,.18); color: #fff; }
+.bct-pr-ic.gpfocus { background: #fff; color: #17122c; transform: scale(1.08); box-shadow: 0 0 2.6vh rgba(255,120,200,.55); }
+.bct-pr-sep { width: 3.6vh; border-top: .12vh solid rgba(255,255,255,.18); margin: .4vh 0; }
+.bct-pr-status { right: 2vw; top: 2.6vh; height: 5.5vh; padding: 0 1vh 0 2.4vh; display: flex; align-items: center; gap: 2vh; font-size: 2vh; font-weight: 600; border-radius: 99px; }
+.bct-pr-status .bct-ic { width: 2.4vh; height: 2.4vh; }
+.bct-pr-hora { font-variant-numeric: tabular-nums; }
+.bct-pr-avatar { width: 3.8vh; height: 3.8vh; border-radius: 50%; overflow: hidden; background: linear-gradient(135deg,#ff4f9a,#6b5bff); display: grid; place-items: center; }
+.bct-pr-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.bct-pr-avatar .bct-ic { width: 60%; height: 60%; }
+.bct-pr-destaque { position: absolute; left: 9.3vw; top: 14vh; width: 44vw; animation: bct-hp-sobe .35s ease-out both; }
+.bct-pr-logo { max-width: 30vw; max-height: 17vh; display: block; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 .7vh 2vh rgba(0,0,0,.6)); }
+.bct-pr-titulo { font-size: 5.9vh; font-weight: 800; line-height: 1.05; text-shadow: 0 .5vh 2vh rgba(0,0,0,.6); }
+.bct-pr-selos { margin-top: 2.1vh; display: flex; gap: 1.2vh; }
+.bct-pr-selos span { position: relative; height: 4vh; padding: 0 1.9vh; display: flex; align-items: center; gap: .8vh; font-size: 1.8vh; font-weight: 600; border-radius: 99px; }
+.bct-pr-selos .bct-ic { width: 2vh; height: 2vh; }
+.bct-pr-acoes { margin-top: 3.1vh; display: flex; gap: 1.7vh; }
+.bct-pr-jogar, .bct-pr-mais { position: relative; height: 6.6vh; display: flex; align-items: center; justify-content: center; gap: 1.2vh; font-size: 2.3vh; font-weight: 700; border-radius: 99px; transition: transform .12s, box-shadow .12s; }
+.bct-pr-jogar { padding: 0 3.6vh; background: #fff; color: #17122c; box-shadow: 0 1.2vh 3.6vh rgba(255,90,170,.35); }
+.bct-pr-mais { width: 9.5vh; color: #fff; }
+.bct-pr-jogar .bct-ic, .bct-pr-mais .bct-ic { width: 2.6vh; height: 2.6vh; }
+.bct-pr-jogar.gpfocus, .bct-pr-mais.gpfocus { transform: scale(1.05); box-shadow: 0 0 0 .36vh #fff, 0 0 3.3vh rgba(255,120,200,.55); }
+.bct-pr-mais.gpfocus { background: #fff; color: #17122c; }
+.bct-pr-prateleira { left: 8.7vw; right: 2vw; bottom: 3.1vh; height: 31vh; padding: 2.1vh 2.8vh 0; overflow: hidden; }
+.bct-pr-prat-cab { display: flex; justify-content: space-between; font-size: 1.8vh; font-weight: 700; color: rgba(255,255,255,.7); }
+.bct-pr-prat-cab span:first-child { letter-spacing: .06em; text-transform: uppercase; }
+.bct-pr-janela { position: absolute; left: 2.2vh; right: 0; top: 4.9vh; bottom: 0; overflow: hidden; }
+.bct-pr-fila { position: absolute; left: .6vh; top: .7vh; display: flex; align-items: flex-end; gap: 2.1vh; height: 23.5vh;
+  transform: translateX(calc(var(--i) * -1 * (14.2vh + 2.1vh))); transition: transform .3s cubic-bezier(.2,.75,.25,1); }
+.bct-pr .bct-hp-item { width: 14.2vh; height: 19vh; border-radius: 2.4vh; background: rgba(255,255,255,.08); box-shadow: 0 1.2vh 2.8vh rgba(0,0,0,.45);
+  transition: width .2s ease, height .2s ease; }
+.bct-pr .bct-hp-item .bct-hp-arte, .bct-pr .bct-hp-item .bct-hp-capa { border-radius: 2.4vh; }
+.bct-pr .bct-hp-item.bct-sel { width: 17.8vh; height: 22.5vh; overflow: visible; box-shadow: 0 0 0 .36vh #fff, 0 0 3.3vh rgba(255,120,200,.55), 0 1.4vh 3.6vh rgba(0,0,0,.5); }
+.bct-pr .bct-hp-item-nome { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 3.1vh 1.2vh 1.1vh; font-size: 1.55vh; font-weight: 700; line-height: 1.2;
+  border-radius: 0 0 2.4vh 2.4vh; background: linear-gradient(transparent, rgba(0,0,0,.85)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bct-pr .bct-hp-item-bib { color: #fff; box-shadow: inset 0 0 0 .12vh rgba(255,255,255,.2); }
+.bct-pr .bct-hp-bib span { font-size: 1.6vh; font-weight: 700; text-align: center; padding: 0 1vh; }
 `;

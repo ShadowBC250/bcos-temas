@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0 — 09/12/2026
+
+- **Tema novo: Prisma** (4º tema, próprio): painéis de "vidro" flutuando sobre a arte do jogo, manchas de cor rosa, roxa e azul, foco em pílula branca. Home própria com barra lateral de ícones navegável pelo controle, página do jogo com ficha de vidro e opções flutuantes, Biblioteca com 7 cards por linha, menu lateral flutuante, tela de carregamento e sons próprios. O vidro é imitado (gradiente e borda clara), sem desfoque, para não pesar.
+- **O tema não desliga mais sozinho quando o Steam reinicia**: a proteção contra travamento gravava "desligado" quando o Steam recarregava 2 vezes em 3 minutos (ex.: emulador sem memória). Agora a escolha do usuário nunca é alterada; no pior caso o tema espera 15 s para aplicar.
+- **Espaçamento da Biblioteca certo desde a primeira abertura**, em todos os temas (as abas grandes abriam com as medidas do Steam até rolar, principalmente depois de atualizar o plugin).
+- **Menu lateral alinhado** em todos os temas e, no **Confete**, ícones do menu com as cores da barra da Home.
+
+## 0.6.0 — 08/12/2026
+
+- **Atualizar jogos pelo Nexo** (opcional, precisa do launcher Nexo e do plugin nexo-ponte): selo "Update" nos cards, opção "Atualizar" na página do jogo, janela com progresso e Cancelar. Sem o Nexo, nada aparece.
+
 ## 0.5.1 — 07/12/2026 (primeira versão publicada no GitHub)
 
 - **Cards da Biblioteca do Steam no desenho aprovado** (src/home/biblioteca.ts, prints em previa/prints/v5): cada jogo vira um quadrado com o fundo do jogo + logo (a mesma arte da Home), nome embaixo (PS5/Xbox) ou balão com o nome só no focado (Switch); contorno de foco do tema em volta do quadrado (branco no PS5, verde no Xbox, anel azul-degradê no Switch). Saíram o brilho colorido, o contorno e o "3D" do Steam que deixavam a borda estranha. Sem arte de fundo, fica a capa do Steam recortada em quadrado. Os blocos do plugin Abas de Consoles ganham o mesmo quadrado, com o nome e a contagem embaixo.

@@ -185,13 +185,11 @@ class Plugin:
         g = _ler(GUARDA, {"cargas": [], "estavel": True})
         agora = time.time()
         cargas = [t for t in g.get("cargas", []) if agora - t < JANELA_S] + [agora]
-        seguranca = not g.get("estavel", True) and len(cargas) >= 2
+        # 3 cargas seguidas sem estabilizar (o Steam reinicia 1-2 vezes sozinho às vezes). NÃO desliga o tema no
+        # disco: antes ele ficava desligado para sempre depois de um reinício do Steam (relato de 09/12).
+        seguranca = not g.get("estavel", True) and len(cargas) >= 3
         _gravar(GUARDA, {"cargas": cargas[-5:], "estavel": False, "seguranca": seguranca})
         if seguranca:
-            cfg = _ler(CONFIG, None)
-            if isinstance(cfg, dict) and cfg.get("ativo"):
-                cfg["ativo"] = False
-                _gravar(CONFIG, cfg)
             decky.logger.warning("modo de segurança: %d cargas em %d s sem estabilizar", len(cargas), JANELA_S)
         return {"seguranca": seguranca}
 

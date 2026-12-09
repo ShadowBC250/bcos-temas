@@ -17,18 +17,22 @@ import { findSP } from "@decky/ui";
 import { resolverNome } from "../motor/seletores";
 import { jogoPorId } from "./dados";
 import { Layout } from "./tipos";
+import { aoMudarNexo, CSS_SELO, TEXTO_SELO, updateDe } from "./nexo";
 
 type Medidas = { colunas: number; vaoColuna: number; vaoLinha: number; rotulo: number; minimo: number };
 const MEDIDAS: Record<Layout, Medidas> = {
   ps5: { colunas: 8, vaoColuna: 20, vaoLinha: 16, rotulo: 50, minimo: 120 },
   xbox: { colunas: 8, vaoColuna: 20, vaoLinha: 16, rotulo: 50, minimo: 120 },
   switch: { colunas: 8, vaoColuna: 20, vaoLinha: 23, rotulo: 30, minimo: 120 },
+  // Prisma: 7 por linha (cards maiores, prévia aprovada 09/12), nome só no focado num balão de vidro
+  prisma: { colunas: 7, vaoColuna: 20, vaoLinha: 22, rotulo: 34, minimo: 120 },
 };
 
 let layout: Layout | null = null;
 let obs: MutationObserver | null = null;
 let docAtual: Document | null = null;
 let agendado = 0;
+aoMudarNexo(() => agendar()); // selo "Update": redecora quando a nexo-ponte muda
 const instancias = new Set<any>();
 
 const cls = (n: string) => resolverNome(n);
@@ -54,7 +58,9 @@ function cfgDe(inst: any): Cfg | null {
   const c = cacheCfg.get(inst);
   if (c && c.l === layout && agora - c.t < 250) return c.c;
   const r = calcularCfg(inst);
-  cacheCfg.set(inst, { t: agora, l: layout, c: r });
+  // sem medida (grade ainda sem largura no 1º render): não guarda, para a próxima chamada medir de novo
+  if (r) cacheCfg.set(inst, { t: agora, l: layout, c: r });
+  else cacheCfg.delete(inst);
   return r;
 }
 
@@ -87,7 +93,7 @@ function comColunas(fn: Function) {
   return function (this: any, ...a: any[]) {
     let cfg: Cfg | null = null;
     try {
-      cfg = cfgDe(this);
+      cfg = cfgAtual(this);
     } catch {
       cfg = null;
     }
@@ -113,14 +119,52 @@ function trocarGetter(proto: any, nome: string, f: (inst: any, cfg: Cfg) => numb
     configurable: true,
     enumerable: d.enumerable,
     get() {
-      const cfg = cfgDe(this);
+      const cfg = cfgAtual(this);
       return cfg ? f(this, cfg) : orig.call(this);
     },
   });
 }
 
+type Api = { cfg: (i: any) => Cfg | null; montou: (i: any) => void; saiu: (i: any) => void };
+const G = globalThis as any;
+G.__bctGradeApi = {
+  cfg: (i: any) => cfgDe(i),
+  montou: (i: any) => aoMontar(i),
+  saiu: (i: any) => instancias.delete(i),
+} as Api;
+const api = (): Api | null => G.__bctGradeApi ?? null;
+const cfgAtual = (i: any): Cfg | null => {
+  try {
+    return api()?.cfg(i) ?? null;
+  } catch {
+    return null;
+  }
+};
+
+function aoMontar(inst: any) {
+  instancias.add(inst);
+  // 1º render sai com as medidas do Steam (a grade ainda não tinha largura): refaz assim que montar (relato 09/12)
+  const refazer = () => {
+    if (inst.m_elGrid?.current?.isConnected) {
+      cacheCfg.delete(inst);
+      refazerGrade(inst);
+    }
+  };
+  try {
+    (inst.m_elGrid?.current?.ownerDocument?.defaultView ?? window).requestAnimationFrame(refazer);
+    setTimeout(refazer, 250);
+    setTimeout(refazer, 800);
+  } catch {
+    /* ok */
+  }
+}
+
+/* O protótipo da grade é do Steam e sobrevive quando o plugin é recarregado (atualização a quente, reinício
+ * do Decky). Antes (0.5.1–0.7.0) o remendo guardava as funções da cópia do módulo que o instalou: depois de
+ * uma recarga, a cópia nova via "já remendado" e a grade ficava com as medidas do Steam em todos os temas.
+ * Agora o remendo (marca __bct2) só consulta G.__bctGradeApi, que cada carga do módulo atualiza. */
 function remendar(proto: any): boolean {
-  if (proto.__bct) return true;
+  if (proto.__bct2) return true;
   if (typeof proto.GetGridStyle !== "function" || typeof proto.ComputeLayout !== "function" || typeof proto.render !== "function") return false;
   for (const g of ["fScaledChildWidth", "fScaledChildHeight", "fScaledPaddedChildHeight", "fScaledPaddedChildWidth"])
     if (!Object.getOwnPropertyDescriptor(proto, g)?.get) return false;
@@ -132,7 +176,7 @@ function remendar(proto: any): boolean {
   proto.GetGridStyle = function (this: any, w: number, h: number) {
     const s = estilo.call(this, w, h);
     try {
-      const cfg = cfgDe(this);
+      const cfg = cfgAtual(this);
       if (cfg) return { ...s, gridColumnGap: cfg.gc, gridRowGap: cfg.gr };
     } catch {
       /* original */
@@ -143,15 +187,24 @@ function remendar(proto: any): boolean {
   proto.ComputeLayout = comColunas(proto.ComputeLayout);
   const montou = proto.componentDidMount;
   proto.componentDidMount = function (this: any, ...a: any[]) {
-    instancias.add(this);
-    return montou?.apply(this, a);
+    const r = montou?.apply(this, a);
+    try {
+      api()?.montou(this);
+    } catch {
+      /* ok */
+    }
+    return r;
   };
   const saiu = proto.componentWillUnmount;
   proto.componentWillUnmount = function (this: any, ...a: any[]) {
-    instancias.delete(this);
+    try {
+      api()?.saiu(this);
+    } catch {
+      /* ok */
+    }
     return saiu?.apply(this, a);
   };
-  proto.__bct = true;
+  proto.__bct2 = true;
   return true;
 }
 
@@ -240,12 +293,29 @@ function nomeDe(id: number | null, fallback: string): string {
   return jogoPorId(id)?.nome || fallback;
 }
 
+/** Selo "Update" do Nexo dentro da capa (some quando não há versão nova ou sem a nexo-ponte). */
+function marcarSelo(doc: Document, alvo: HTMLElement, id: number | null) {
+  const u = updateDe(id);
+  let s = alvo.querySelector(":scope > .bct-up") as HTMLElement | null;
+  if (!u) {
+    s?.remove();
+    return;
+  }
+  if (!s) {
+    s = doc.createElement("div");
+    s.className = "bct-up";
+    alvo.appendChild(s);
+  }
+  if (s.textContent !== TEXTO_SELO) s.textContent = TEXTO_SELO;
+}
+
 /** Card de jogo do Steam: arte quadrada dentro da capa + nome logo depois da caixa. */
 function decorarCartao(doc: Document, caixa: HTMLElement, capaSel: string) {
   const capa = caixa.querySelector(capaSel) as HTMLElement | null;
   const img = capa?.querySelector("img") as HTMLImageElement | null;
   if (!capa || !img) return;
   const id = idDaImagem(img.currentSrc || img.src);
+  marcarSelo(doc, capa, id);
   if (capa.dataset.bctId === String(id) && caixa.nextElementSibling?.classList.contains("bct-cq-nome")) return; // já feito
   capa.dataset.bctId = String(id);
   capa.querySelector(":scope > .bct-cq")?.remove();
@@ -305,7 +375,7 @@ function css(l: Layout): string {
   if (!caixa || !capa || !raiz) return "";
   const R = `html[data-bct-bib] ${raiz}`;
   const C = `${R} ${caixa}`;
-  const raio = l === "ps5" ? 16 : l === "xbox" ? 4 : 12;
+  const raio = l === "ps5" ? 16 : l === "xbox" ? 4 : l === "prisma" ? 22 : 12;
   const base = `
 ${brilho ? `${R} ${brilho} { display: none !important; }` : ""}
 ${C} { height: auto !important; aspect-ratio: 1 / 1; overflow: visible !important; border: none !important; outline: none !important;
@@ -332,7 +402,7 @@ ${R} .abasbc-bloco { aspect-ratio: auto !important; overflow: visible !important
   transition: transform .15s cubic-bezier(.2,.7,.2,1) !important; }
 ${R} .abasbc-bloco::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; top: 0 !important;
   right: auto !important; bottom: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; padding: 0 !important; margin: 0 !important;
-  border-radius: ${raio}px; background: ${l === "switch" ? "var(--bct-superficie, #fff)" : l === "xbox" ? "#2a2d31" : "rgba(40,46,64,.75)"};
+  border-radius: ${raio}px; background: ${l === "switch" ? "var(--bct-superficie, #fff)" : l === "xbox" ? "#2a2d31" : l === "prisma" ? "rgba(255,255,255,.08)" : "rgba(40,46,64,.75)"};
   box-shadow: 0 4px 10px rgba(0,0,0,.3); opacity: 1 !important; transform: none !important; border: none !important; }
 ${R} .abasbc-bloco > img, ${R} .abasbc-bloco > .bct-cq { position: absolute !important; left: 0; top: 0; right: auto; bottom: auto; width: 100% !important;
   height: auto !important; aspect-ratio: 1 / 1; object-fit: cover; opacity: 1 !important; border-radius: ${raio}px; }
@@ -344,6 +414,7 @@ ${R} .abasbc-rotulo { position: absolute !important; left: 0 !important; right: 
 ${R} .abasbc-nome { font-size: 14px !important; font-weight: 500 !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
 ${R} .abasbc-qtd { font-size: 12px !important; margin-top: 2px !important; }
 ${R} .abasbc-bloco.gpfocus, ${R} .abasbc-bloco:focus { outline: none !important; z-index: 2; }
+${CSS_SELO}
 `;
   // anel de foco em volta do QUADRADO (cards do Steam: ::after da caixa; blocos: ::after do bloco, do tamanho do quadrado)
   const anelBloco = `${R} .abasbc-bloco.gpfocus::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1 / 1; pointer-events: none; z-index: 3;`;
@@ -374,6 +445,25 @@ ${anelBloco} margin: -5px; width: calc(100% + 10px); border-radius: ${raio + 4}p
 ${R} .abasbc-nome { color: rgba(255,255,255,.85) !important; font-size: 13px !important; }
 ${R} .abasbc-qtd { color: rgba(255,255,255,.5) !important; }
 `;
+  if (l === "prisma")
+    return base + `
+${C} { box-shadow: 0 10px 26px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08) !important; }
+${C} ${capa} { background: #1b1830; }
+${C}.gpfocus { transform: scale(1.06) !important; box-shadow: 0 14px 30px rgba(0,0,0,.55) !important; }
+${C}.gpfocus::after { content: "" !important; position: absolute; inset: -4px; border-radius: ${raio + 4}px; z-index: 3; pointer-events: none; background: none !important;
+  opacity: 1 !important; border: 3px solid #fff; box-shadow: 0 0 28px rgba(255,120,200,.55); }
+${R} .bct-cq-nome { display: none; }
+${C}.gpfocus + .bct-cq-nome { display: block; position: absolute; left: 50%; top: calc(100% - 34px + 14px); transform: translateX(-50%); margin: 0; z-index: 14;
+  width: max-content; max-width: 280px; padding: 6px 14px; border-radius: 999px; white-space: nowrap; text-overflow: ellipsis; -webkit-line-clamp: unset; overflow: hidden;
+  color: #fff; font-size: 14px; font-weight: 700;
+  background: linear-gradient(155deg, rgba(255,255,255,.18), rgba(255,255,255,.06)), rgba(30,26,60,.85);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.12), 0 8px 20px rgba(0,0,0,.45); }
+${R} .abasbc-bloco.gpfocus { transform: scale(1.06) !important; }
+${anelBloco} margin: -4px; width: calc(100% + 8px); border-radius: ${raio + 4}px; border: 3px solid #fff; box-sizing: border-box;
+  box-shadow: 0 0 28px rgba(255,120,200,.55); }
+${R} .abasbc-nome { color: #fff !important; }
+${R} .abasbc-qtd { color: rgba(255,255,255,.6) !important; }
+`;
   // switch: sem nome embaixo; o focado ganha anel azul-degradê e o balão com o nome
   return base + `
 ${C} { box-shadow: 0 3px 8px rgba(0,0,0,.14) !important; }
@@ -401,7 +491,7 @@ const ID_CSS = "bct-bib-css";
 function limpar(doc: Document) {
   doc.getElementById(ID_CSS)?.remove();
   doc.documentElement.removeAttribute("data-bct-bib");
-  doc.querySelectorAll(".bct-cq, .bct-cq-nome").forEach((e) => e.remove());
+  doc.querySelectorAll(".bct-cq, .bct-cq-nome, .bct-up").forEach((e) => e.remove());
   doc.querySelectorAll("[data-bct-id]").forEach((e) => delete (e as HTMLElement).dataset.bctId);
 }
 

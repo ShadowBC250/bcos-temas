@@ -19,12 +19,14 @@ import * as musica from "./musica";
 import { desligarCarregando, ligarCarregando } from "./carregando";
 import { atualizarSons } from "./sons";
 import { ligarBiblioteca } from "./biblioteca";
+import { CSS_SELO, desligarNexo, ligarNexo } from "./nexo";
+import { CSS_ATUALIZAR } from "./Atualizar";
 import { JogoConsole } from "./Paginas";
 import { Contexto, Jogo, Layout } from "./tipos";
 
 const ID_CSS = "bct-hp-css";
 
-const LAYOUT: Record<string, Layout> = { nebulosa: "ps5", arena: "xbox", confete: "switch" };
+const LAYOUT: Record<string, Layout> = { nebulosa: "ps5", arena: "xbox", confete: "switch", prisma: "prisma" };
 
 let layout: Layout | null = null;
 let comMusica = true;
@@ -57,7 +59,7 @@ function injetarCss(doc: Document) {
   const st = doc.createElement("style");
   st.id = ID_CSS;
   // Na Big Picture as telas cobrem a janela toda (na prévia ficam absolutas).
-  st.textContent = CSS_HOME + CSS_PAGINAS + ".bct-hp,.bct-pg,.bct-pj{position:fixed}";
+  st.textContent = CSS_HOME + CSS_PAGINAS + CSS_SELO + CSS_ATUALIZAR + ".bct-hp,.bct-pg,.bct-pj{position:fixed}";
   doc.head.appendChild(st);
 }
 
@@ -163,6 +165,13 @@ export function atualizarTelas(temaId: string | null, home: "tema" | "steam", mu
     ligarBiblioteca(temaId ? LAYOUT[temaId] ?? null : null);
   } catch {
     /* fica a biblioteca do Steam */
+  }
+  // Selo "Update" do Nexo (opcional: só se o plugin nexo-ponte existir). Vale com o tema ligado.
+  try {
+    if (temaId && LAYOUT[temaId]) ligarNexo();
+    else desligarNexo();
+  } catch {
+    /* sem selo */
   }
   const novo = temaId && home === "tema" ? LAYOUT[temaId] ?? null : null;
   comMusica = musicaLigada;

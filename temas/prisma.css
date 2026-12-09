@@ -1,0 +1,60 @@
+/*
+ * Prisma (tema próprio, 09/12/2026): painéis de "vidro" flutuando sobre a arte, com margem em volta e cantos
+ * grandes. O vidro é IMITADO (gradiente claro + borda fina + sombra), sem backdrop-filter, para não pesar na BC-250.
+ * Home e página do jogo são telas do plugin (src/home/, layout "prisma"); aqui fica o Steam (Biblioteca, menu, Acesso rápido).
+ */
+/* @janelas sp */
+/* Biblioteca do Steam: fundo escuro com manchas de cor, abas em pílula de vidro, selecionada em branco. */
+html[data-bct] .%Biblioteca.Raiz% {
+  background: radial-gradient(60% 70% at 0% 100%, rgba(255, 60, 140, 0.35) 0%, rgba(255, 60, 140, 0) 70%), radial-gradient(50% 60% at 100% 0%, rgba(140, 80, 255, 0.3) 0%, rgba(140, 80, 255, 0) 70%), radial-gradient(40% 50% at 20% 100%, rgba(40, 140, 255, 0.3) 0%, rgba(40, 140, 255, 0) 70%), #0d0b1f;
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba% {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba%.%Paginas.Sel% {
+  background: #fff;
+  color: #17122c;
+  border-color: #fff;
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Titulo% {
+  text-transform: none;
+  font-weight: 800;
+}
+
+html[data-bct] .%Biblioteca.Raiz% .abasbc-grupo {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* @janelas menu */
+/* Menu lateral: painel de vidro flutuando (margem em volta, cantos grandes), item focado em pílula branca. */
+html[data-bct] .%Menu.Painel%, html[data-bct] .%MenuJ.Painel% {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 60%), rgba(24, 20, 50, 0.94) !important;
+  margin: 12px !important;
+  height: calc(100% - 24px) !important;
+  border-radius: 26px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item% {
+  border-radius: 18px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html[data-bct] .%Menu.Item%.gpfocus, html[data-bct] .%MenuJ.Item%.gpfocus {
+  background: #fff !important;
+  color: #17122c !important;
+  box-shadow: 0 0 14px rgba(255, 120, 200, 0.5) !important;
+}
+
+html[data-bct] .%Menu.Item%.gpfocus .%Menu.Rotulo%, html[data-bct] .%Menu.Item%.gpfocus .%Menu.Icone%, html[data-bct] .%MenuJ.Item%.gpfocus .%MenuJ.Rotulo%, html[data-bct] .%MenuJ.Item%.gpfocus .%MenuJ.Icone% {
+  color: #17122c !important;
+  font-weight: 700 !important;
+}

@@ -1,0 +1,30 @@
+{
+ "nome": "Prisma",
+ "referencia": "Tema próprio (vidro flutuante)",
+ "descricao": "Painéis de vidro flutuando sobre a arte do jogo, manchas de cor rosa, roxa e azul, cantos bem arredondados e foco em pílula branca.",
+ "fonte": "inter",
+ "vars": {
+  "--bct-fundo": "#0d0b1f",
+  "--bct-superficie": "rgba(42, 36, 80, 0.72)",
+  "--bct-superficie-2": "#221d45",
+  "--bct-texto": "#ffffff",
+  "--bct-texto-2": "#b9b3d9",
+  "--bct-destaque": "#ff4f9a",
+  "--bct-foco": "#ffffff",
+  "--bct-foco-largura": "3px",
+  "--bct-raio-capa": "22px",
+  "--bct-raio-botao": "999px",
+  "--bct-raio-painel": "26px",
+  "--bct-sombra-foco": "0 0 28px rgba(255, 120, 200, 0.55)",
+  "--bct-escala-capa-foco": "1.06",
+  "--bct-hero-escurecer": "linear-gradient(90deg, rgba(13, 11, 31, 0.85) 0%, rgba(13, 11, 31, 0.2) 70%)",
+  "--bct-botao-foco-fundo": "#ffffff",
+  "--bct-botao-foco-texto": "#17122c",
+  "--bct-rodape": "rgba(30, 26, 60, 0.8)",
+  "--bct-aba-sel-fundo": "#ffffff",
+  "--bct-aba-sel-texto": "#17122c",
+  "--bct-rotulo-tamanho": "24px",
+  "--bct-rotulo-peso": "800",
+  "--bct-rotulo-espaco": "0"
+ }
+}

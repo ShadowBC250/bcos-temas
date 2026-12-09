@@ -27,16 +27,31 @@ em loop.
 | **Nebulosa** | interface do PlayStation 5 |
 | **Arena** | painel do Xbox Series |
 | **Confete** (Claro / Escuro) | menu HOME do Nintendo Switch 2 |
-| **Customizado** | começa de um dos três |
+| **Prisma** | tema próprio: painéis de "vidro" flutuando sobre a arte do jogo |
+| **Customizado** | começa de um dos quatro |
+
+## Prints
+
+| | Home | Página do jogo | Biblioteca |
+|---|---|---|---|
+| **Nebulosa** | <img src="docs/prints/nebulosa-home.jpg" width="300"> | <img src="docs/prints/nebulosa-jogo.jpg" width="300"> | <img src="docs/prints/nebulosa-biblioteca.jpg" width="300"> |
+| **Arena** | <img src="docs/prints/arena-home.jpg" width="300"> | <img src="docs/prints/arena-jogo.jpg" width="300"> | <img src="docs/prints/arena-biblioteca.jpg" width="300"> |
+| **Confete** | <img src="docs/prints/confete-home.jpg" width="300"> | <img src="docs/prints/confete-jogo.jpg" width="300"> | <img src="docs/prints/confete-biblioteca.jpg" width="300"> |
+| **Prisma** | <img src="docs/prints/prisma-home.jpg" width="300"> | <img src="docs/prints/prisma-jogo.jpg" width="300"> | <img src="docs/prints/prisma-biblioteca.jpg" width="300"> |
+
+<p align="center"><img src="docs/prints/prisma-home.jpg" width="820"><br><sub>Prisma, o tema novo da 0.7.0</sub></p>
 
 ## Funcionalidades
 
 **Telas**
-- **Home própria** de cada tema: fileira de jogos recentes, arte do jogo em destaque, relógio e atalhos.
-- **Biblioteca do Steam** no estilo do tema: cards quadrados com a arte e o logo do jogo, 8 por linha, contorno de
+- **Home própria** de cada tema: fileira de jogos recentes, arte do jogo em destaque, relógio e atalhos (no Prisma, a barra lateral de ícones também é navegável pelo controle).
+- **Biblioteca do Steam** no estilo do tema: cards quadrados com a arte e o logo do jogo, 8 por linha (7 no Prisma), contorno de
   foco do tema. Continua funcionando com as abas e coleções de outros plugins (ex.: Abas de Consoles).
 - **Página do jogo** única: "Jogar" e as opções (controle, propriedades, conquistas, capturas, favoritos,
   ocultar) ficam nela, num painel no estilo do console.
+- **Atualizar jogo pelo Nexo** (opcional): com o launcher Nexo e o plugin dele (nexo-ponte) instalados, os jogos
+  com versão nova ganham o selo "Update" e a opção "Atualizar" com barra de progresso e Cancelar. Sem eles,
+  nada muda.
 - **Menu lateral** do Steam com o tema.
 - **Tela de carregamento** ao abrir um jogo: o card do jogo com um anel girando, que some quando o jogo abre.
 
@@ -68,6 +83,8 @@ Home (do tema ou a do Steam) e efeitos.
    Ou baixe o [`bcos-temas.zip`](https://github.com/ShadowBC250/bcos-temas/releases/latest) e use
    **Instalar plugin a partir de ZIP**.
 4. Confirme a instalação. O **BCOS Temas** aparece na lista do Decky: abra, escolha o tema e ligue.
+
+O tema escolhido fica salvo: se o Steam reiniciar (por exemplo, um emulador sem memória), ele volta sozinho.
 
 ## Atualizar
 

@@ -75,6 +75,8 @@ const CSS = `
 #${ID}[data-l="xbox"]{--bct-cg-lado:36vh;--bct-cg-raio:.8vh;--bct-cg-cor:var(--bct-destaque,#2a9c3c)}
 #${ID}[data-l="switch"]{--bct-cg-lado:38vh;--bct-cg-raio:3vh;--bct-cg-cor:var(--bct-destaque,#e60012)}
 #${ID}[data-l="switch"] .bct-cg-anel::before{background:conic-gradient(from 0deg,transparent 0 50%,#00c3e3 70%,#ff4554 88%,transparent 100%)}
+#${ID}[data-l="prisma"]{--bct-cg-lado:36vh;--bct-cg-raio:4.3vh;--bct-cg-cor:#6b5bff;background:radial-gradient(40% 50% at 50% 46%,rgba(107,91,255,.35),transparent 70%),radial-gradient(60% 60% at 0% 100%,rgba(255,60,140,.3),transparent 70%),#0d0b1f}
+#${ID}[data-l="prisma"] .bct-cg-anel::before{background:conic-gradient(from 0deg,transparent 0 40%,#ff4f9a 60%,#6b5bff 78%,#2fd3ff 92%,transparent 100%)}
 `;
 
 function el(doc: Document, tag: string, cls?: string, txt?: string): HTMLElement {

@@ -128,6 +128,10 @@ html[data-bct] .%Menu.Painel%::before, html[data-bct] .%MenuJ.Painel%::before {
 
 html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item% {
   margin: 2px 8px !important;
+  /* o Steam centraliza cada item pelo tamanho do texto: ícones desalinhados ("Amigos e conversas") */
+  width: calc(100% - 16px) !important;
+  box-sizing: border-box !important;
+  justify-content: flex-start !important;
 }
 
 html[data-bct] .%Menu.Ponto%, html[data-bct] .%MenuJ.Ponto% {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /* Tipos da Home própria dos temas (independente do Steam: a prévia local usa os mesmos componentes). */
 
-export type Layout = "ps5" | "xbox" | "switch";
+export type Layout = "ps5" | "xbox" | "switch" | "prisma";
 
 export type Jogo = {
   id: number;

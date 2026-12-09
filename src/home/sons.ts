@@ -63,6 +63,15 @@ const RECEITAS: Record<Layout, Record<NomeSom, Receita>> = {
     aba: { tons: [{ f: 1200, f2: 1700, d: 0.05, v: 0.18 }] },
     iniciar: { tons: [{ f: 784, d: 0.12, v: 0.18, onda: "triangle" }, { t: 0.1, f: 1046, d: 0.12, v: 0.18, onda: "triangle" }, { t: 0.2, f: 1568, d: 0.35, v: 0.2, onda: "triangle" }] },
   },
+  // Prisma: "vidro" — tons limpos e brilhantes com um pouco de eco, leves (sons próprios, sintetizados aqui)
+  prisma: {
+    navegar: { tons: [{ f: 2637, d: 0.05, v: 0.12, a: 0.001 }, { f: 3951, d: 0.03, v: 0.04 }], eco: 0.22 },
+    selecionar: { tons: [{ f: 1568, d: 0.12, v: 0.17 }, { t: 0.05, f: 2349, d: 0.2, v: 0.15 }, { t: 0.1, f: 3136, d: 0.25, v: 0.08 }], eco: 0.3 },
+    voltar: { tons: [{ f: 2093, f2: 1568, d: 0.12, v: 0.14 }], eco: 0.22 },
+    menu: { tons: [{ f: 1175, f2: 1760, d: 0.14, v: 0.12 }, { t: 0.06, f: 2637, d: 0.12, v: 0.06 }], eco: 0.28 },
+    aba: { tons: [{ f: 1976, f2: 2349, d: 0.07, v: 0.12 }], eco: 0.18 },
+    iniciar: { tons: [{ f: 523, d: 0.5, v: 0.13 }, { t: 0.09, f: 784, d: 0.5, v: 0.12 }, { t: 0.18, f: 1175, d: 0.6, v: 0.12 }, { t: 0.27, f: 1568, d: 0.9, v: 0.1 }], eco: 0.4 },
+  },
 };
 
 let ctx: AudioContext | null = null;

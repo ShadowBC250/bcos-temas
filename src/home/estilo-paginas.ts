@@ -211,4 +211,28 @@ export const CSS_PAGINAS = String.raw`
 .bct-pj-sw .bct-pjs-lista { gap: 1.1vh; }
 .bct-pj-sw .bct-pjs-op { height: 5.9vh; font-size: 2.15vh; }
 .bct-pj-sw .bct-pjs-sub { margin-bottom: 3vh; }
+
+/* ---------- Prisma: página do jogo (ficha de vidro à esquerda, cartões embaixo, menu de opções flutuante) */
+.bct-pj-pr { background: #0d0b1f; color: #fff; }
+.bct-pj-pr .bct-pr-jogar .bct-ic, .bct-pj-pr .bct-pr-mais .bct-ic { width: 2.6vh; height: 2.6vh; flex: 0 0 auto; }
+.bct-pj-pr .bct-pr-status .bct-ic { width: 2.4vh; height: 2.4vh; }
+.bct-pjr-tinta { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(55% 70% at 0% 100%, rgba(255,60,140,.45), transparent 70%), linear-gradient(90deg, rgba(13,11,31,.85), rgba(13,11,31,.1) 70%); }
+.bct-pjr-ficha { left: 4vw; top: 17.8vh; width: 37.3vw; padding: 4vh 2.3vw 3.6vh; }
+.bct-pjr-logo { max-width: 26.7vw; max-height: 14.2vh; display: block; object-fit: contain; object-position: left bottom; }
+.bct-pjr-nome { margin-top: 1.8vh; font-size: 1.9vh; color: rgba(255,255,255,.72); }
+.bct-pjr-cartoes { position: absolute; left: 4vw; bottom: 4.3vh; display: flex; gap: 1.9vh; }
+.bct-pjr-cartao { position: relative !important; width: 23.7vh; height: 12.3vh; padding: 2.1vh 2.4vh; border-radius: 2.6vh; display: flex; flex-direction: column; justify-content: center;
+  transition: transform .12s, box-shadow .12s; }
+.bct-pjr-cartao b { font-size: 2.6vh; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bct-pjr-cartao span { font-size: 1.6vh; color: rgba(255,255,255,.65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bct-pjr-cartao.gpfocus { transform: scale(1.05); box-shadow: 0 0 0 .36vh #fff, 0 0 3.3vh rgba(255,120,200,.55); }
+.bct-op-pr { left: calc(4vw + 37.3vw + 1.6vw); top: 31vh; width: 25.3vw; padding: 1.4vh; gap: .5vh; border-radius: 3.1vh;
+  background: linear-gradient(155deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.07) 40%, rgba(255,255,255,.05) 100%), rgba(30,26,60,.82);
+  box-shadow: inset 0 .12vh 0 rgba(255,255,255,.28), inset 0 0 0 .12vh rgba(255,255,255,.10), 0 2.1vh 5.9vh rgba(0,0,0,.5); }
+.bct-op-pr .bct-op-item { height: 6.9vh; padding: 0 1.9vh; border-radius: 1.9vh; color: #fff; }
+.bct-op-pr .bct-op-item .bct-ic { width: 2.6vh; height: 2.6vh; }
+.bct-op-pr .bct-op-txt b { font-size: 2vh; }
+.bct-op-pr .bct-op-txt small { font-size: 1.5vh; }
+.bct-op-pr .bct-op-item.gpfocus { background: #fff; color: #17122c; box-shadow: 0 0 2.6vh rgba(255,120,200,.45); }
 `;

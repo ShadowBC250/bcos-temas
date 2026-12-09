@@ -26,7 +26,19 @@ measured on a modest machine (AMD BC-250 running CachyOS): no heavy blur, filter
 | **Nebulosa** | the PlayStation 5 interface |
 | **Arena** | the Xbox Series dashboard |
 | **Confete** (Light / Dark) | the Nintendo Switch 2 HOME menu |
-| **Custom** | starts from one of the three |
+| **Prisma** | original theme: "glass" panels floating over the game art |
+| **Custom** | starts from any of the four |
+
+## Screenshots
+
+| | Home | Game page | Library |
+|---|---|---|---|
+| **Nebulosa** | <img src="docs/prints/nebulosa-home.jpg" width="300"> | <img src="docs/prints/nebulosa-jogo.jpg" width="300"> | <img src="docs/prints/nebulosa-biblioteca.jpg" width="300"> |
+| **Arena** | <img src="docs/prints/arena-home.jpg" width="300"> | <img src="docs/prints/arena-jogo.jpg" width="300"> | <img src="docs/prints/arena-biblioteca.jpg" width="300"> |
+| **Confete** | <img src="docs/prints/confete-home.jpg" width="300"> | <img src="docs/prints/confete-jogo.jpg" width="300"> | <img src="docs/prints/confete-biblioteca.jpg" width="300"> |
+| **Prisma** | <img src="docs/prints/prisma-home.jpg" width="300"> | <img src="docs/prints/prisma-jogo.jpg" width="300"> | <img src="docs/prints/prisma-biblioteca.jpg" width="300"> |
+
+<p align="center"><img src="docs/prints/prisma-home.jpg" width="820"><br><sub>Prisma, the new theme in 0.7.0</sub></p>
 
 The interface text is in Brazilian Portuguese.
 

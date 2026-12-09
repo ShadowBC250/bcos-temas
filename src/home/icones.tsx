@@ -39,6 +39,8 @@ export const Ic = {
   trofeu: () => <Svg><path d="M7.5 4.5h9v4a4.5 4.5 0 0 1-9 0z" {...S} /><path d="M7.5 6.5H4.5a3 3 0 0 0 3 3.5M16.5 6.5h3a3 3 0 0 1-3 3.5M12 13v3.5M8.5 20h7M9.5 16.5h5V20h-5z" {...S} /></Svg>,
   ajustes: () => <Svg><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1" {...S} /><circle cx="16" cy="7" r="2" {...S} /><circle cx="10" cy="12" r="2" {...S} /><circle cx="18" cy="17" r="2" {...S} /></Svg>,
   pasta: () => <Svg><path d="M3.5 6.5h6l2 2.2h9v10.3h-17z" {...S} /></Svg>,
+  baixar: () => <Svg><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5" {...S} /><path d="M5 19.5h14" {...S} /></Svg>,
+  casa: () => <Svg><path d="M4 11 12 4l8 7v9H4z" {...S} /><path d="M10 20v-5h4v5" {...S} /></Svg>,
   fechar: () => <Svg><path d="m6 6 12 12M18 6 6 18" {...S} /></Svg>,
   biblioteca: () => <Svg><rect x="3.5" y="4" width="7" height="7" rx="1.5" {...S} /><rect x="13.5" y="4" width="7" height="7" rx="1.5" {...S} /><rect x="3.5" y="14" width="7" height="6" rx="1.5" {...S} /><path d="M14 17h6M17 14v6" {...S} /></Svg>,
 };

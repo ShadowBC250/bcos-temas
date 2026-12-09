@@ -10,6 +10,7 @@ import { ajustesDe, calcularVisual } from "./tokens";
 import { atualizarTelas, desligarTelas } from "../home/rota";
 import { marcarMenu } from "../home/menu";
 import { desligarBiblioteca } from "../home/biblioteca";
+import { desligarNexo } from "../home/nexo";
 import { limparCache } from "./seletores";
 import { limparCacheBase } from "./injetor";
 import { CONFIG_PADRAO, Config, Janela } from "./tipos";
@@ -129,18 +130,24 @@ export async function desligarTudo(): Promise<void> {
 }
 
 export async function iniciar(): Promise<void> {
-  const [salva, guarda] = await Promise.all([
-    call<[], Config | null>("ler_config"),
-    call<[], { seguranca: boolean }>("carga"),
-  ]);
+  // Lê a configuração ANTES de contar a carga: o backend antigo desligava o tema no disco no modo de segurança.
+  const salva = await call<[], Config | null>("ler_config");
+  const guarda = await call<[], { seguranca: boolean }>("carga");
   if (salva && salva.versao === 1) config = { ...CONFIG_PADRAO, ...salva };
   seguranca = !!guarda?.seguranca;
-  if (seguranca) config = { ...config, ativo: false };
   diag = { ...vazio(), seguranca };
+  if (seguranca) {
+    // Steam reiniciou várias vezes seguidas (ex.: falta de memória num emulador). Antes o tema ficava DESLIGADO
+    // para sempre; agora a escolha do usuário é mantida no disco e o tema só espera 15 s para aplicar.
+    if (salva && salva.versao === 1) void call("gravar_config", salva);
+    await new Promise((r) => setTimeout(r, 15_000));
+    seguranca = false;
+    diag = { ...diag, seguranca: false };
+  }
   aplicarTudo();
   pararEvento = aoCriarJanela(aplicarTudo);
   retentarFaltando(0);
-  timerEstavel = setTimeout(() => void call("marcar_estavel"), 60_000);
+  timerEstavel = setTimeout(() => void call("marcar_estavel"), 30_000);
 }
 
 /*
@@ -166,6 +173,7 @@ export function encerrar(): void {
   if (timerEstavel) clearTimeout(timerEstavel);
   desligarTelas();
   desligarBiblioteca();
+  desligarNexo();
   if (timerRetentar) clearTimeout(timerRetentar);
   for (const r of listarJanelas()) remover(r.doc);
 }
