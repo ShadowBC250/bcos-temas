@@ -14,7 +14,7 @@ import { Janela } from "./tipos";
 
 const ID_BASE = "bct-base";
 const ID_VARS = "bct-vars";
-const ATTRS = ["data-bct", "data-bct-fx", "data-bct-home", "data-bct-variante", "data-bct-fonte"];
+const ATTRS = ["data-bct", "data-bct-fx", "data-bct-home", "data-bct-variante", "data-bct-fonte", "data-bct-capas"];
 
 export type Relatorio = { regras: Record<Janela, number>; descartadas: number; faltando: string[] };
 

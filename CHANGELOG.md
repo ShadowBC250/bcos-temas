@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 — 09/12/2026
+
+- **Ajustes do painel voltam a valer nas telas do tema**: cor de destaque (também na cor de foco), fonte, tamanho do texto e cantos das capas agora mudam a Home, a página do jogo, as opções e os cards da Biblioteca. Trocar Home do tema/do Steam, música e sons aplica na hora.
+
 ## 0.7.0 — 09/12/2026
 
 - **Tema novo: Prisma** (4º tema, próprio): painéis de "vidro" flutuando sobre a arte do jogo, manchas de cor rosa, roxa e azul, foco em pílula branca. Home própria com barra lateral de ícones navegável pelo controle, página do jogo com ficha de vidro e opções flutuantes, Biblioteca com 7 cards por linha, menu lateral flutuante, tela de carregamento e sons próprios. O vidro é imitado (gradiente e borda clara), sem desfoque, para não pesar.

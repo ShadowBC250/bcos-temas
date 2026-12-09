@@ -379,19 +379,19 @@ function css(l: Layout): string {
   const base = `
 ${brilho ? `${R} ${brilho} { display: none !important; }` : ""}
 ${C} { height: auto !important; aspect-ratio: 1 / 1; overflow: visible !important; border: none !important; outline: none !important;
-  animation: none !important; filter: none !important; box-shadow: 0 4px 10px rgba(0,0,0,.35) !important; border-radius: ${raio}px;
+  animation: none !important; filter: none !important; box-shadow: 0 4px 10px rgba(0,0,0,.35) !important; border-radius: var(--bct-raio-u, ${raio}px);
   transition: transform .15s cubic-bezier(.2,.7,.2,1) !important; transform: none !important; }
 ${C}::after { content: none !important; animation: none !important; }
 ${C}::before { content: none !important; }
 ${C} ${capa} { position: absolute !important; inset: 0; padding-top: 0 !important; height: 100% !important; width: 100% !important;
-  border-radius: ${raio}px; overflow: hidden; background: #15171c; }
+  border-radius: var(--bct-raio-u, ${raio}px); overflow: hidden; background: #15171c; }
 ${C} ${capa} > img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 20%; }
 ${C}.gpfocus, ${C}:focus { z-index: 12 !important; }
 .bct-cq { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .bct-cq::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 55%); }
 .bct-cq-fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .bct-cq-logo { position: absolute; z-index: 1; left: 50%; bottom: 9%; transform: translateX(-50%); max-width: 84%; max-height: 36%; object-fit: contain; }
-${R} .bct-cq-nome { position: relative; pointer-events: none; margin-top: 8px; font-size: 14px; line-height: 1.25; text-align: left; overflow: hidden;
+${R} .bct-cq-nome { position: relative; pointer-events: none; margin-top: 8px; font-size: calc(14px * var(--bct-escala-texto, 1)); line-height: 1.25; text-align: left; overflow: hidden;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; transition: transform .15s; }
 
 /* Blocos do plugin Abas de Consoles: quadrado em cima + rótulo embaixo */
@@ -402,17 +402,17 @@ ${R} .abasbc-bloco { aspect-ratio: auto !important; overflow: visible !important
   transition: transform .15s cubic-bezier(.2,.7,.2,1) !important; }
 ${R} .abasbc-bloco::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; top: 0 !important;
   right: auto !important; bottom: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; padding: 0 !important; margin: 0 !important;
-  border-radius: ${raio}px; background: ${l === "switch" ? "var(--bct-superficie, #fff)" : l === "xbox" ? "#2a2d31" : l === "prisma" ? "rgba(255,255,255,.08)" : "rgba(40,46,64,.75)"};
+  border-radius: var(--bct-raio-u, ${raio}px); background: ${l === "switch" ? "var(--bct-superficie, #fff)" : l === "xbox" ? "#2a2d31" : l === "prisma" ? "rgba(255,255,255,.08)" : "rgba(40,46,64,.75)"};
   box-shadow: 0 4px 10px rgba(0,0,0,.3); opacity: 1 !important; transform: none !important; border: none !important; }
 ${R} .abasbc-bloco > img, ${R} .abasbc-bloco > .bct-cq { position: absolute !important; left: 0; top: 0; right: auto; bottom: auto; width: 100% !important;
-  height: auto !important; aspect-ratio: 1 / 1; object-fit: cover; opacity: 1 !important; border-radius: ${raio}px; }
+  height: auto !important; aspect-ratio: 1 / 1; object-fit: cover; opacity: 1 !important; border-radius: var(--bct-raio-u, ${raio}px); }
 ${R} .abasbc-bloco .bct-cq-fundo { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; opacity: 1 !important; object-fit: cover; }
 ${R} .abasbc-bloco .bct-cq-logo { position: absolute !important; inset: auto auto 9% 50% !important; width: auto !important; height: auto !important;
   max-width: 84%; max-height: 36%; opacity: 1 !important; object-fit: contain; transform: translateX(-50%); }
 ${R} .abasbc-rotulo { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important;
   padding: 0 !important; background: none !important; text-align: left; }
-${R} .abasbc-nome { font-size: 14px !important; font-weight: 500 !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
-${R} .abasbc-qtd { font-size: 12px !important; margin-top: 2px !important; }
+${R} .abasbc-nome { font-size: calc(14px * var(--bct-escala-texto, 1)) !important; font-weight: 500 !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
+${R} .abasbc-qtd { font-size: calc(12px * var(--bct-escala-texto, 1)) !important; margin-top: 2px !important; }
 ${R} .abasbc-bloco.gpfocus, ${R} .abasbc-bloco:focus { outline: none !important; z-index: 2; }
 ${CSS_SELO}
 `;
@@ -435,14 +435,14 @@ ${R} .abasbc-qtd { color: rgba(255,255,255,.55) !important; }
   if (l === "xbox")
     return base + `
 ${C}.gpfocus { transform: scale(1.06) !important; }
-${C}.gpfocus::after { content: "" !important; position: absolute; inset: -5px; border-radius: ${raio + 4}px; z-index: 3; pointer-events: none; background: none !important;
+${C}.gpfocus::after { content: "" !important; position: absolute; inset: -5px; border-radius: calc(var(--bct-raio-u, ${raio}px) + 4px); z-index: 3; pointer-events: none; background: none !important;
   opacity: 1 !important; border: 4px solid var(--bct-foco, #4ec94e); box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 0 24px 3px var(--bct-foco, #4ec94e); }
-${R} .bct-cq-nome { color: rgba(255,255,255,.6); font-size: 13px; }
+${R} .bct-cq-nome { color: rgba(255,255,255,.6); font-size: calc(13px * var(--bct-escala-texto, 1)); }
 ${C}.gpfocus + .bct-cq-nome { color: #fff; font-weight: 600; transform: translateY(6px); }
 ${R} .abasbc-bloco.gpfocus { transform: scale(1.06) !important; }
-${anelBloco} margin: -5px; width: calc(100% + 10px); border-radius: ${raio + 4}px; border: 4px solid var(--bct-foco, #4ec94e); box-sizing: border-box;
+${anelBloco} margin: -5px; width: calc(100% + 10px); border-radius: calc(var(--bct-raio-u, ${raio}px) + 4px); border: 4px solid var(--bct-foco, #4ec94e); box-sizing: border-box;
   box-shadow: 0 0 24px 3px var(--bct-foco, #4ec94e); }
-${R} .abasbc-nome { color: rgba(255,255,255,.85) !important; font-size: 13px !important; }
+${R} .abasbc-nome { color: rgba(255,255,255,.85) !important; font-size: calc(13px * var(--bct-escala-texto, 1)) !important; }
 ${R} .abasbc-qtd { color: rgba(255,255,255,.5) !important; }
 `;
   if (l === "prisma")
@@ -450,16 +450,16 @@ ${R} .abasbc-qtd { color: rgba(255,255,255,.5) !important; }
 ${C} { box-shadow: 0 10px 26px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08) !important; }
 ${C} ${capa} { background: #1b1830; }
 ${C}.gpfocus { transform: scale(1.06) !important; box-shadow: 0 14px 30px rgba(0,0,0,.55) !important; }
-${C}.gpfocus::after { content: "" !important; position: absolute; inset: -4px; border-radius: ${raio + 4}px; z-index: 3; pointer-events: none; background: none !important;
+${C}.gpfocus::after { content: "" !important; position: absolute; inset: -4px; border-radius: calc(var(--bct-raio-u, ${raio}px) + 4px); z-index: 3; pointer-events: none; background: none !important;
   opacity: 1 !important; border: 3px solid #fff; box-shadow: 0 0 28px rgba(255,120,200,.55); }
 ${R} .bct-cq-nome { display: none; }
 ${C}.gpfocus + .bct-cq-nome { display: block; position: absolute; left: 50%; top: calc(100% - 34px + 14px); transform: translateX(-50%); margin: 0; z-index: 14;
   width: max-content; max-width: 280px; padding: 6px 14px; border-radius: 999px; white-space: nowrap; text-overflow: ellipsis; -webkit-line-clamp: unset; overflow: hidden;
-  color: #fff; font-size: 14px; font-weight: 700;
+  color: #fff; font-size: calc(14px * var(--bct-escala-texto, 1)); font-weight: 700;
   background: linear-gradient(155deg, rgba(255,255,255,.18), rgba(255,255,255,.06)), rgba(30,26,60,.85);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.12), 0 8px 20px rgba(0,0,0,.45); }
 ${R} .abasbc-bloco.gpfocus { transform: scale(1.06) !important; }
-${anelBloco} margin: -4px; width: calc(100% + 8px); border-radius: ${raio + 4}px; border: 3px solid #fff; box-sizing: border-box;
+${anelBloco} margin: -4px; width: calc(100% + 8px); border-radius: calc(var(--bct-raio-u, ${raio}px) + 4px); border: 3px solid #fff; box-sizing: border-box;
   box-shadow: 0 0 28px rgba(255,120,200,.55); }
 ${R} .abasbc-nome { color: #fff !important; }
 ${R} .abasbc-qtd { color: rgba(255,255,255,.6) !important; }
@@ -476,7 +476,7 @@ ${C}.gpfocus::after { content: "" !important; position: absolute; inset: -8px; b
 ${R} .bct-cq-nome { display: none; }
 ${C}.gpfocus + .bct-cq-nome { display: block; position: absolute; left: 50%; top: calc(100% - 30px + 12px); transform: translateX(-50%); margin: 0; z-index: 14;
   width: max-content; max-width: 260px; padding: 5px 14px; border-radius: 8px; white-space: nowrap; text-overflow: ellipsis; -webkit-line-clamp: unset;
-  background: var(--bct-superficie, #fff); color: var(--bct-texto, #2a2a2a); font-size: 14px; font-weight: 500; box-shadow: 0 3px 10px rgba(0,0,0,.18); overflow: visible; }
+  background: var(--bct-superficie, #fff); color: var(--bct-texto, #2a2a2a); font-size: calc(14px * var(--bct-escala-texto, 1)); font-weight: 500; box-shadow: 0 3px 10px rgba(0,0,0,.18); overflow: visible; }
 ${C}.gpfocus + .bct-cq-nome::before { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; background: inherit; transform: translateX(-50%) rotate(45deg); }
 ${anelBloco} margin: -8px; width: calc(100% + 16px); border-radius: ${raio + 8}px; padding: 4px; box-sizing: border-box;
   background: linear-gradient(135deg, var(--bct-foco, #1e9bf0) 0%, #7fd3ff 35%, #9a8cff 70%, var(--bct-foco, #1e9bf0) 100%);

@@ -39,9 +39,16 @@ export function calcularVisual(cfg: Config): Visual | null {
     if (cfg.customizado.superficie) vars["--bct-superficie"] = cfg.customizado.superficie;
   }
   const aj = ajustesDe(cfg);
-  if (aj.destaque) vars["--bct-destaque"] = aj.destaque;
+  // Cor de destaque escolhida: vale também para o foco (contornos/anéis das telas próprias usam --bct-foco)
+  if (aj.destaque) {
+    vars["--bct-destaque"] = aj.destaque;
+    vars["--bct-foco"] = aj.destaque;
+  }
   vars["--bct-escala-texto"] = String(aj.texto);
-  if (aj.capas !== "tema") vars["--bct-raio-capa"] = RAIO_CAPAS[aj.capas];
+  if (aj.capas !== "tema") {
+    vars["--bct-raio-capa"] = RAIO_CAPAS[aj.capas];
+    vars["--bct-raio-u"] = RAIO_CAPAS[aj.capas]; // só existe quando o usuário escolheu (telas próprias usam com fallback)
+  }
   const fonte = aj.fonte ?? meta.fonte;
   vars["--bct-fonte"] = FONTES[fonte]?.familia ?? "inherit";
   return {
@@ -49,7 +56,7 @@ export function calcularVisual(cfg: Config): Visual | null {
     vars,
     attrs: {
       "data-bct": base.id, "data-bct-fx": aj.efeitos, "data-bct-home": aj.home,
-      "data-bct-variante": variante ?? "", "data-bct-fonte": fonte,
+      "data-bct-variante": variante ?? "", "data-bct-fonte": fonte, "data-bct-capas": aj.capas,
     },
     fonte,
     claro: variante === "claro",

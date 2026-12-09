@@ -109,6 +109,12 @@ function aplicarSoVars(): void {
   const visual = config.ativo ? calcularVisual(config) : null;
   if (!visual) return aplicarTudo();
   for (const r of listarJanelas()) aplicarVars(r.doc, visual);
+  try {
+    const aj = ajustesDe(config);
+    atualizarTelas(visual.temaId, aj.home, aj.musica, aj.sons);
+  } catch {
+    /* ok */
+  }
   avisar();
 }
 
