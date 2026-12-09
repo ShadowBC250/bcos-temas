@@ -1,0 +1,135 @@
+/*
+ * BCOS Temas — CSS comum aos três temas. Tudo vem das variáveis --bct-* (tokens de cada tema + ajustes finos).
+ * Estratégia de leveza:
+ *   1. Recolorir NO LUGAR (src/motor/recolor.ts): os valores de cor das regras do próprio Steam passam a
+ *      ser var(--bct-*). Cobre a interface inteira sem nenhum seletor novo.
+ *   2. A fonte é trocada pela API FontFace (src/motor/fontes.ts), sem CSS.
+ *   3. Seletores curtos, terminando em classe; sombra só no item focado; transição só em transform/opacity.
+ *   4. Tira o desfoque (backdrop-filter) que o próprio Steam usa no rodapé: fica mais leve que o Steam puro.
+ */
+
+/* @janelas sp,menu,qam */
+html[data-bct] {
+  --bct-texto-3: color-mix(in srgb, var(--bct-texto-2) 70%, var(--bct-fundo));
+}
+
+html[data-bct] body {
+  background-color: var(--bct-fundo);
+  color: var(--bct-texto);
+}
+
+.DialogButton {
+  border-radius: var(--bct-raio-botao);
+}
+
+.DialogButton.gpfocus, .DialogButton:focus {
+  background: var(--bct-botao-foco-fundo);
+  color: var(--bct-botao-foco-texto);
+  box-shadow: 0 0 0 var(--bct-foco-largura) var(--bct-foco);
+}
+
+/* @janelas sp */
+.%Rodape.Barra% {
+  background: var(--bct-rodape);
+  backdrop-filter: none;
+}
+
+/* Capas: biblioteca e carrossel da Home */
+.%Capa.Caixa%, .%Capa.Caixa% img, .%Capa.Fundo% {
+  border-radius: var(--bct-raio-capa);
+}
+
+.%Carrossel.Midia%, .%Carrossel.Midia% img {
+  border-radius: var(--bct-raio-capa);
+}
+
+html[data-bct] .gpfocus .%Capa.Caixa%, html[data-bct] .%Capa.Caixa%.gpfocus, html[data-bct] .%Capa.Caixa%.Focusable:focus, html[data-bct] .gpfocus .%Carrossel.Midia%, html[data-bct] .%Carrossel.Midia%.gpfocus {
+  box-shadow: 0 0 0 var(--bct-foco-largura) var(--bct-foco), var(--bct-sombra-foco);
+  outline: none;
+}
+
+/* Efeitos mínimos: só o contorno, sem brilho */
+html[data-bct-fx="min"] .gpfocus .%Capa.Caixa%, html[data-bct-fx="min"] .%Capa.Caixa%.gpfocus, html[data-bct-fx="min"] .%Capa.Caixa%.Focusable:focus, html[data-bct-fx="min"] .gpfocus .%Carrossel.Midia% {
+  box-shadow: 0 0 0 var(--bct-foco-largura) var(--bct-foco);
+}
+
+/* Foco pulsante (opcional, desligado por padrão): só opacity num pseudo-elemento */
+@keyframes bct-pulso {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+html[data-bct-fx="pulso"] .gpfocus .%Capa.Caixa%::after, html[data-bct-fx="pulso"] .gpfocus .%Carrossel.Midia%::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 14px 2px var(--bct-foco);
+  animation: bct-pulso 2.4s ease-in-out infinite;
+}
+
+/* Nome do jogo no carrossel */
+.%Carrossel.Rotulo% {
+  font-size: calc(var(--bct-rotulo-tamanho) * var(--bct-escala-texto));
+  font-weight: var(--bct-rotulo-peso);
+  letter-spacing: var(--bct-rotulo-espaco);
+  color: var(--bct-texto);
+}
+
+/* Abas das páginas (Biblioteca, Loja, Configurações...) */
+.%Abas.Aba%.%Abas.Selecionada% {
+  color: var(--bct-aba-sel-texto);
+  background: var(--bct-aba-sel-fundo);
+  border-radius: var(--bct-raio-botao);
+}
+
+/* Arte do jogo focado na Home: escurecimento por gradiente estático (sem desfoque) */
+.%Hero.Fundo%::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--bct-hero-escurecer);
+}
+
+/* @janelas qam */
+.%Qam.Aba%.%Qam.Selecionada% {
+  background: var(--bct-aba-sel-fundo);
+  color: var(--bct-aba-sel-texto);
+  border-radius: var(--bct-raio-painel);
+}
+
+/* @janelas sp */
+/* Telas próprias (src/home/rota.ts): o cabeçalho do Steam some só enquanto uma delas está na frente. */
+html[data-bct-hp] .%Topo.Barra% {
+  display: none !important;
+}
+
+/* @janelas menu */
+/* Menu lateral (janela própria do Steam, ~240 px): topo com o perfil. Nome e avatar vêm de variáveis que o
+   plugin põe no <html> desta janela (src/home/menu.ts); sem elas o topo fica vazio. */
+html[data-bct] .%Menu.Painel%::before, html[data-bct] .%MenuJ.Painel%::before {
+  content: var(--bct-usuario, "");
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  right: 10px;
+  height: 44px;
+  padding-left: 54px;
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--bct-texto);
+  background: var(--bct-avatar, none) left center / 44px 44px no-repeat;
+  border-radius: 22px;
+}
+
+html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item% {
+  margin: 2px 8px !important;
+}
+
+html[data-bct] .%Menu.Ponto%, html[data-bct] .%MenuJ.Ponto% {
+  display: none !important;
+}

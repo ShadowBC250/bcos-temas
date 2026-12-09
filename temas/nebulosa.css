@@ -1,0 +1,61 @@
+/*
+ * Nebulosa / PlayStation 5. Cores e foco do Steam inteiro (Biblioteca, menus, Acesso rápido).
+ * Home e página do jogo são telas do plugin (src/home/); a Biblioteca é a do Steam, com o visual abaixo (0.5.0).
+ */
+/* @janelas sp */
+/* Biblioteca do Steam (com as abas do plugin Abas de Consoles): fundo azul-noite, abas em texto com traço,
+   cards arredondados e contorno branco no focado. */
+html[data-bct] .%Biblioteca.Raiz% {
+  background: radial-gradient(120% 90% at 70% 0%, #1b2a4a 0%, #0b1020 55%, #05070d 100%);
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba% {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  border-radius: 0;
+  padding-bottom: 6px;
+  border-bottom: 3px solid transparent;
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba%.%Paginas.Sel% {
+  background: transparent;
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Titulo% {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+html[data-bct] .%Biblioteca.Raiz% .abasbc-grupo {
+  font-weight: 400;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* @janelas menu */
+/* Menu lateral: vidro escuro, item focado em pílula branca */
+html[data-bct] .%Menu.Painel%, html[data-bct] .%MenuJ.Painel% {
+  background: linear-gradient(90deg, rgba(14, 18, 30, 0.97), rgba(14, 18, 30, 0.9)) !important;
+}
+
+html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item% {
+  border-radius: 12px !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+html[data-bct] .%Menu.Item%.gpfocus, html[data-bct] .%MenuJ.Item%.gpfocus {
+  background: #fff !important;
+  color: #111 !important;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.3) !important;
+}
+
+html[data-bct] .%Menu.Item%.gpfocus .%Menu.Rotulo%, html[data-bct] .%Menu.Item%.gpfocus .%Menu.Icone%, html[data-bct] .%MenuJ.Item%.gpfocus .%MenuJ.Rotulo%, html[data-bct] .%MenuJ.Item%.gpfocus .%MenuJ.Icone% {
+  color: #111 !important;
+  font-weight: 600 !important;
+}
+
+html[data-bct] .%Menu.Item%.%Menu.Ativo% .%Menu.Rotulo%, html[data-bct] .%MenuJ.Item%.%MenuJ.Ativo% .%MenuJ.Rotulo% {
+  font-weight: 600 !important;
+}

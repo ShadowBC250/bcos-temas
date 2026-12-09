@@ -1,0 +1,30 @@
+{
+ "nome": "Arena",
+ "referencia": "Xbox Series",
+ "descricao": "Arte do jogo em tela cheia, fila de blocos na parte de baixo com o focado bem maior, contorno verde, cantos retos.",
+ "fonte": "selawik",
+ "vars": {
+  "--bct-fundo": "#0b0c0d",
+  "--bct-superficie": "rgba(38, 40, 43, 0.92)",
+  "--bct-superficie-2": "#2a2d31",
+  "--bct-texto": "#ffffff",
+  "--bct-texto-2": "#b5b9be",
+  "--bct-destaque": "#2a9c3c",
+  "--bct-foco": "#4ec94e",
+  "--bct-foco-largura": "3px",
+  "--bct-raio-capa": "4px",
+  "--bct-raio-botao": "4px",
+  "--bct-raio-painel": "4px",
+  "--bct-sombra-foco": "0 0 0 1px rgba(0, 0, 0, 0.5)",
+  "--bct-escala-capa-foco": "1.04",
+  "--bct-hero-escurecer": "linear-gradient(to top, rgba(11, 12, 13, 0.88) 0%, rgba(11, 12, 13, 0.3) 40%, rgba(11, 12, 13, 0) 65%)",
+  "--bct-botao-foco-fundo": "#ffffff",
+  "--bct-botao-foco-texto": "#0b0c0d",
+  "--bct-rodape": "rgba(11, 12, 13, 0.94)",
+  "--bct-aba-sel-fundo": "#2a9c3c",
+  "--bct-aba-sel-texto": "#ffffff",
+  "--bct-rotulo-tamanho": "22px",
+  "--bct-rotulo-peso": "600",
+  "--bct-rotulo-espaco": "0"
+ }
+}

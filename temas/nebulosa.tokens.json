@@ -1,0 +1,30 @@
+{
+ "nome": "Nebulosa",
+ "referencia": "PlayStation 5",
+ "descricao": "Fundo azul-escuro, arte do jogo em tela cheia, fila de ícones pequenos no alto com o focado bem maior, contorno branco fino.",
+ "fonte": "inter",
+ "vars": {
+  "--bct-fundo": "#0a0e1a",
+  "--bct-superficie": "rgba(28, 34, 52, 0.86)",
+  "--bct-superficie-2": "#1b2236",
+  "--bct-texto": "#f4f6fb",
+  "--bct-texto-2": "#a9b1c6",
+  "--bct-destaque": "#2f6fe4",
+  "--bct-foco": "#ffffff",
+  "--bct-foco-largura": "2px",
+  "--bct-raio-capa": "12px",
+  "--bct-raio-botao": "999px",
+  "--bct-raio-painel": "12px",
+  "--bct-sombra-foco": "0 0 12px rgba(255, 255, 255, 0.35)",
+  "--bct-escala-capa-foco": "1.06",
+  "--bct-hero-escurecer": "linear-gradient(to top, #0a0e1a 0%, rgba(10, 14, 26, 0.55) 30%, rgba(10, 14, 26, 0) 60%), linear-gradient(to right, rgba(10, 14, 26, 0.55) 0%, rgba(10, 14, 26, 0) 45%)",
+  "--bct-botao-foco-fundo": "#ffffff",
+  "--bct-botao-foco-texto": "#0a0e1a",
+  "--bct-rodape": "rgba(10, 14, 26, 0.78)",
+  "--bct-aba-sel-fundo": "rgba(255, 255, 255, 0.12)",
+  "--bct-aba-sel-texto": "#ffffff",
+  "--bct-rotulo-tamanho": "26px",
+  "--bct-rotulo-peso": "300",
+  "--bct-rotulo-espaco": "0.01em"
+ }
+}

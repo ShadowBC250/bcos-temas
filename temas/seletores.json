@@ -1,0 +1,182 @@
+{
+ "_doc": "nome lógico -> chaves do módulo de classes (a 1ª é a procurada). Ver src/motor/seletores.ts. Regra com nome que não resolve é descartada. Chave com ! = o módulo NÃO pode ter essa chave (há módulos quase iguais).",
+ "Capa.Caixa": [
+  "LibraryItemBox"
+ ],
+ "Capa.Fundo": [
+  "GreyBackground"
+ ],
+ "Carrossel.Raiz": [
+  "BasicGameCarousel",
+  "BasicGameCarouselItemMediaContainer"
+ ],
+ "Carrossel.Midia": [
+  "BasicGameCarouselItemMediaContainer"
+ ],
+ "Carrossel.Rotulo": [
+  "CarouselGameLabelWrapper"
+ ],
+ "Home.Recentes": [
+  "RecentSection",
+  "TabbedContent"
+ ],
+ "Hero.Fundo": [
+  "RecentGamesBackgroundContainer"
+ ],
+ "Hero.Imagens": [
+  "RecentGamesBackgroundImages"
+ ],
+ "Hero.Cabecalho": [
+  "RecentGamesHeader"
+ ],
+ "Rodape.Barra": [
+  "BasicFooter"
+ ],
+ "Abas.Aba": [
+  "Tab",
+  "TabHeaderRowWrapper"
+ ],
+ "Abas.Selecionada": [
+  "Selected",
+  "TabHeaderRowWrapper"
+ ],
+ "Qam.Aba": [
+  "Tab",
+  "TabGroupPanel"
+ ],
+ "Qam.Selecionada": [
+  "Selected",
+  "TabGroupPanel"
+ ],
+ "Home.Container": [
+  "RecentGamesContainer",
+  "RecentGamesInnerContainer"
+ ],
+ "Home.Interno": [
+  "RecentGamesInnerContainer",
+  "RecentGamesContainer"
+ ],
+ "Hero.Imagem": [
+  "RecentGamesBackgroundImage",
+  "RecentGamesContainer"
+ ],
+ "Carrossel.Item": [
+  "BasicGameCarouselItem",
+  "BasicGameCarouselItemMediaContainer"
+ ],
+ "Carrossel.Brilho": [
+  "CarouselCapsuleBackgroundGlow",
+  "BasicGameCarousel"
+ ],
+ "Carrossel.Destaque": [
+  "Featured",
+  "BasicGameCarousel"
+ ],
+ "Topo.Barra": [
+  "Header",
+  "CurrentUserAvatar"
+ ],
+ "Biblioteca.Raiz": [
+  "GamepadLibrary"
+ ],
+ "Paginas.Linha": [
+  "TabHeaderRowWrapper",
+  "TabRowTabs"
+ ],
+ "Paginas.Aba": [
+  "Tab",
+  "TabRowTabs"
+ ],
+ "Paginas.Sel": [
+  "Selected",
+  "TabRowTabs"
+ ],
+ "Paginas.Titulo": [
+  "TabTitle",
+  "TabRowTabs"
+ ],
+ "Menu.Painel": [
+  "Menu",
+  "ItemOuter",
+  "ItemLabel",
+  "!AppColumn"
+ ],
+ "Menu.Item": [
+  "Item",
+  "ItemOuter",
+  "ItemLabel",
+  "!AppColumn"
+ ],
+ "Menu.Rotulo": [
+  "ItemLabel",
+  "ItemOuter",
+  "!AppColumn"
+ ],
+ "Menu.Icone": [
+  "ItemIcon",
+  "ActiveDot",
+  "!AppColumn"
+ ],
+ "Menu.Ativo": [
+  "Active",
+  "ActiveDot",
+  "!AppColumn"
+ ],
+ "Menu.Ponto": [
+  "ActiveDot",
+  "ItemIcon",
+  "!AppColumn"
+ ],
+ "MenuJ.Painel": [
+  "Menu",
+  "ItemOuter",
+  "ItemLabel",
+  "AppColumn"
+ ],
+ "MenuJ.Item": [
+  "Item",
+  "ItemOuter",
+  "ItemLabel",
+  "AppColumn"
+ ],
+ "MenuJ.Rotulo": [
+  "ItemLabel",
+  "ItemOuter",
+  "AppColumn"
+ ],
+ "MenuJ.Icone": [
+  "ItemIcon",
+  "ActiveDot",
+  "AppColumn"
+ ],
+ "MenuJ.Ativo": [
+  "Active",
+  "ActiveDot",
+  "AppColumn"
+ ],
+ "MenuJ.Ponto": [
+  "ActiveDot",
+  "ItemIcon",
+  "AppColumn"
+ ],
+ "Cartao.Caixa": [
+  "LibraryItemBox",
+  "growOutline",
+  "focusAnimation"
+ ],
+ "Cartao.Capa": [
+  "Container",
+  "PortraitImage",
+  "LandscapeImage",
+  "GreyBackground"
+ ],
+ "Cartao.Brilho": [
+  "LibraryImageBackgroundGlow",
+  "ShowAsHovered"
+ ],
+ "Grade.Container": [
+  "Container",
+  "CSSGrid",
+  "Animate"
+ ]
+}

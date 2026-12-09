@@ -1,0 +1,53 @@
+/*
+ * Arena / Xbox Series. Cores e foco do Steam inteiro (Biblioteca, menus, Acesso rápido).
+ * Home e página do jogo são telas do plugin (src/home/); a Biblioteca é a do Steam, com o visual abaixo (0.5.0).
+ */
+/* @janelas sp */
+/* Biblioteca do Steam: grafite, abas em botões retos (a ativa branca), cards retos e contorno verde. */
+html[data-bct] .%Biblioteca.Raiz% {
+  background: linear-gradient(180deg, #17191c 0%, #0d0e10 100%);
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba% {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-radius: 4px;
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba%.%Paginas.Sel% {
+  background: #fff;
+  color: #111;
+}
+
+/* @janelas menu */
+/* Menu lateral: grafite, ícones verdes, focado branco com barra verde */
+html[data-bct] .%Menu.Painel%, html[data-bct] .%MenuJ.Painel% {
+  background: #1b1c1f !important;
+}
+
+html[data-bct] .%Menu.Painel%::before, html[data-bct] .%MenuJ.Painel%::before {
+  background-size: 40px 40px;
+  background-position: 2px center;
+}
+
+html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item% {
+  border-radius: 3px !important;
+  color: #e8e8e8 !important;
+  border-left: 5px solid transparent !important;
+}
+
+html[data-bct] .%Menu.Icone%, html[data-bct] .%MenuJ.Icone% {
+  color: var(--bct-foco) !important;
+}
+
+html[data-bct] .%Menu.Item%.gpfocus, html[data-bct] .%MenuJ.Item%.gpfocus {
+  background: #fff !important;
+  color: #111 !important;
+  border-left-color: var(--bct-foco) !important;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-bct] .%Menu.Item%.gpfocus .%Menu.Rotulo%, html[data-bct] .%Menu.Item%.gpfocus .%Menu.Icone%, html[data-bct] .%MenuJ.Item%.gpfocus .%MenuJ.Rotulo%, html[data-bct] .%MenuJ.Item%.gpfocus .%MenuJ.Icone% {
+  color: #111 !important;
+  font-weight: 600 !important;
+}

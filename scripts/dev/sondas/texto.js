@@ -1,0 +1,4 @@
+(() => { const el = document.elementFromPoint(750, 420); let p = el; const out = [];
+  for (let i = 0; i < 6 && p; i++, p = p.parentElement) { const r = p.getBoundingClientRect(); out.push(p.className.toString().slice(0, 30) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ' bg=' + getComputedStyle(p).backgroundColor + ' txt=' + (p.innerText || '').replace(/\s+/g, ' ').slice(0, 80)); }
+  const fixos = [...document.querySelectorAll('body *')].filter(e => { const s = getComputedStyle(e); return (s.position === 'fixed' || s.position === 'absolute') && e.clientWidth >= 1400 && e.clientHeight >= 800 && s.backgroundColor !== 'rgba(0, 0, 0, 0)'; }).slice(0, 6).map(e => e.className.toString().slice(0, 40) + ' bg=' + getComputedStyle(e).backgroundColor + ' z=' + getComputedStyle(e).zIndex);
+  return JSON.stringify({cadeia: out, fixos, titulo: document.title, rota: (window.history.state && JSON.stringify(window.history.state).slice(0, 100))}, null, 1); })()

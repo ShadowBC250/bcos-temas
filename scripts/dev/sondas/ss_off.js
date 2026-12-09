@@ -1,0 +1,1 @@
+(() => { const s = settingsStore.m_ClientSettings; const antes = s.system_idle_screensaver_ac_sec; s.system_idle_screensaver_ac_sec = 0; return 'antes=' + antes + ' agora=' + s.system_idle_screensaver_ac_sec; })()

@@ -1,0 +1,11 @@
+{
+  "name": "BCOS Temas",
+  "author": "BCOS",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["theme", "style"],
+    "description": "Temas completos e leves para o Modo Jogo, feitos pensando em fluidez.",
+    "image": ""
+  }
+}

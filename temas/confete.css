@@ -1,0 +1,55 @@
+/*
+ * Confete / Nintendo Switch 2. Cores e foco do Steam inteiro (Biblioteca, menus, Acesso rápido).
+ * Home e página do jogo são telas do plugin (src/home/); a Biblioteca é a do Steam, com o visual abaixo (0.5.0).
+ */
+/* @janelas sp */
+/* Contorno do Switch: anel colorido com uma folga da cor do fundo em volta da capa */
+
+/* Biblioteca do Steam: fundo do tema (claro ou escuro), abas em pílula, cards bem arredondados e anel azul. */
+html[data-bct] .%Biblioteca.Raiz% {
+  background: var(--bct-fundo);
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba% {
+  background: var(--bct-superficie);
+  color: var(--bct-texto);
+  border-radius: 999px;
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba%.%Paginas.Sel% {
+  background: var(--bct-foco);
+  color: #fff;
+}
+
+html[data-bct] .%Biblioteca.Raiz% .abasbc-grupo {
+  color: var(--bct-texto);
+}
+
+/* @janelas menu */
+/* Menu lateral: painel do tema com cantos arredondados, ícones em bolinha azul e anel no focado */
+html[data-bct] .%Menu.Painel%, html[data-bct] .%MenuJ.Painel% {
+  background: var(--bct-superficie) !important;
+  border-radius: 0 24px 24px 0 !important;
+}
+
+html[data-bct] .%Menu.Item%, html[data-bct] .%MenuJ.Item% {
+  border-radius: 999px !important;
+  color: var(--bct-texto) !important;
+}
+
+html[data-bct] .%Menu.Rotulo%, html[data-bct] .%MenuJ.Rotulo% {
+  color: var(--bct-texto) !important;
+  font-weight: 600 !important;
+}
+
+html[data-bct] .%Menu.Icone%, html[data-bct] .%MenuJ.Icone% {
+  background: var(--bct-foco) !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+  padding: 6px !important;
+}
+
+html[data-bct] .%Menu.Item%.gpfocus, html[data-bct] .%MenuJ.Item%.gpfocus {
+  background: var(--bct-superficie) !important;
+  box-shadow: inset 0 0 0 3px var(--bct-foco) !important;
+}
