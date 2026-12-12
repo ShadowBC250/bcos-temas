@@ -51,7 +51,9 @@ em loop.
   ocultar) ficam nela, num painel no estilo do console.
 - **Atualizar jogo pelo Nexo** (opcional): com o launcher Nexo e o plugin dele (nexo-ponte) instalados, os jogos
   com versão nova ganham o selo "Update" e a opção "Atualizar" com barra de progresso e Cancelar. Sem eles,
-  nada muda.
+  nada muda. Com o Nexo 1.7.1 e a nexo-ponte 0.2.0, os "•••" do jogo também trazem **Trocar versão** e
+  **Apagar versões antigas** (escolhe a versão instalada que o jogo abre; apaga as antigas mostrando o espaço
+  liberado).
 - **Menu lateral** do Steam com o tema.
 - **Tela de carregamento** ao abrir um jogo: o card do jogo com um anel girando, que some quando o jogo abre.
 

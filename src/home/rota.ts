@@ -21,6 +21,7 @@ import { atualizarSons } from "./sons";
 import { ligarBiblioteca } from "./biblioteca";
 import { CSS_SELO, desligarNexo, ligarNexo } from "./nexo";
 import { CSS_ATUALIZAR } from "./Atualizar";
+import { CSS_VERSOES } from "./Versoes";
 import { JogoConsole } from "./Paginas";
 import { Contexto, Jogo, Layout } from "./tipos";
 
@@ -59,7 +60,7 @@ function injetarCss(doc: Document) {
   const st = doc.createElement("style");
   st.id = ID_CSS;
   // Na Big Picture as telas cobrem a janela toda (na prévia ficam absolutas).
-  st.textContent = CSS_HOME + CSS_PAGINAS + CSS_SELO + CSS_ATUALIZAR + ".bct-hp,.bct-pg,.bct-pj{position:fixed}";
+  st.textContent = CSS_HOME + CSS_PAGINAS + CSS_SELO + CSS_ATUALIZAR + CSS_VERSOES + ".bct-hp,.bct-pg,.bct-pj{position:fixed}";
   doc.head.appendChild(st);
 }
 

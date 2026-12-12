@@ -17,7 +17,8 @@ import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
 import { Avatar, Botao, Capa, Hero, esconder, focar, horas, quando, useFocoInicial, useRelogio } from "./Home";
 import { Ic } from "./icones";
 import { JanelaAtualizar, textoOpcao } from "./Atualizar";
-import { InfoUpdate, useUpdate } from "./nexo";
+import { JanelaVersoes, ModoVersoes } from "./Versoes";
+import { InfoUpdate, useNexoVersoes, useUpdate } from "./nexo";
 import { Contexto, Jogo, Layout } from "./tipos";
 
 const COLUNAS: Record<Layout, number> = { ps5: 7, xbox: 6, switch: 6, prisma: 7 };
@@ -141,11 +142,19 @@ export function BibliotecaConsole({ ctx, todos, layout, focoInicial = 0 }: BibPr
 type JogoProps = { ctx: Contexto; jogo: Jogo; layout: Layout; opcoesAbertas?: boolean };
 type Opcao = { ic: () => ReactNode; nome: string; desc: string; f: () => void; longo?: string };
 
-function opcoesDo(j: Jogo, a: Contexto["acoes"], u?: InfoUpdate | null, atualizar?: () => void): Opcao[] {
+type Ver = ((m: ModoVersoes) => void) | null | undefined;
+
+function opcoesDo(j: Jogo, a: Contexto["acoes"], u?: InfoUpdate | null, atualizar?: () => void, ver?: Ver): Opcao[] {
   // "Atualizar" só existe com a nexo-ponte e uma versão nova do Nexo para este jogo (fica em 1º).
   const up: Opcao[] = u && atualizar ? [{ ic: Ic.baixar, nome: "Atualizar", desc: textoOpcao(u), f: atualizar, longo: `Atualizar (${textoOpcao(u)})` }] : [];
+  // Versões instaladas pelo Nexo (só com a ponte que tem o recurso "versoes").
+  const vs: Opcao[] = ver ? [
+    { ic: Ic.trocar, nome: "Trocar versão", desc: "Escolher qual versão instalada o jogo abre", f: () => ver("trocar") },
+    { ic: Ic.lixeira, nome: "Apagar versões antigas", desc: "Liberar espaço das versões que não usa", f: () => ver("apagar") },
+  ] : [];
   return [
     ...up,
+    ...vs,
     { ic: Ic.controle, nome: "Configurar controle", desc: "Botões e perfil deste jogo", f: () => a.controle(j) },
     { ic: Ic.ajustes, nome: "Propriedades", desc: "Inicialização, compatibilidade e atalho", f: () => a.propriedades(j) },
     { ic: Ic.trofeu, nome: "Conquistas", desc: "Seu progresso", f: () => a.conquistas(j) },
@@ -156,7 +165,7 @@ function opcoesDo(j: Jogo, a: Contexto["acoes"], u?: InfoUpdate | null, atualiza
 }
 
 /** Painel de opções dentro da página (PS5 e Xbox). B fecha e volta ao botão que abriu. */
-function PainelOpcoes({ j, a, cls, fechar, cab, u, atualizar }: { j: Jogo; a: Contexto["acoes"]; cls: string; fechar: () => void; cab?: boolean; u?: InfoUpdate | null; atualizar?: () => void }) {
+function PainelOpcoes({ j, a, cls, fechar, cab, u, atualizar, ver }: { j: Jogo; a: Contexto["acoes"]; cls: string; fechar: () => void; cab?: boolean; u?: InfoUpdate | null; atualizar?: () => void; ver?: Ver }) {
   return (
     <Focusable className={`bct-op ${cls}`} flow-children="column" onCancelButton={fechar} onCancelActionDescription="Fechar">
       {cab && (
@@ -165,7 +174,7 @@ function PainelOpcoes({ j, a, cls, fechar, cab, u, atualizar }: { j: Jogo; a: Co
           <div><b>{j.nome}</b><span>Gerenciar jogo</span></div>
         </div>
       )}
-      {opcoesDo(j, a, u, atualizar).map((o, i) => (
+      {opcoesDo(j, a, u, atualizar, ver).map((o, i) => (
         <Botao key={o.nome} cls={`bct-op-item bct-op-${i}`} onClick={o.f} desc="Abrir" inicial={i === 0}>
           <o.ic /><span className="bct-op-txt"><b>{o.nome}</b><small>{o.desc}</small></span>
         </Botao>
@@ -199,9 +208,18 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
     if (aberto) {
       jaAbriu.current = true;
       focar(".bct-op .bct-op-0");
-    } else if (jaAbriu.current && !janelaUp) focar(".bct-ps5-mais, .bct-pjx-bt-ger, .bct-pjr-mais");
+    } else if (jaAbriu.current && !janelaUp && !janelaVer) focar(".bct-ps5-mais, .bct-pjx-bt-ger, .bct-pjr-mais");
   }, [aberto]);
-  const janela = janelaUp ? <JanelaAtualizar j={j} u={janelaUp} layout={layout} fechar={fecharUp} /> : null;
+  // Trocar versão / Apagar versões antigas (Nexo, contrato 2b)
+  const nid = useNexoVersoes(j.id);
+  const [janelaVer, setJanelaVer] = useState<{ id: string; modo: ModoVersoes } | null>(null);
+  const ver: Ver = nid ? (m) => { setJanelaVer({ id: nid, modo: m }); setAberto(false); } : null;
+  const fecharVer = () => {
+    setJanelaVer(null);
+    focar(".bct-ps5-mais, .bct-pjx-bt-ger, .bct-pjr-mais, .bct-pjs-iniciar");
+  };
+  const janela = janelaUp ? <JanelaAtualizar j={j} u={janelaUp} layout={layout} fechar={fecharUp} />
+    : janelaVer ? <JanelaVersoes j={j} id={janelaVer.id} modo={janelaVer.modo} layout={layout} fechar={fecharVer} /> : null;
 
   if (layout === "xbox") {
     return (
@@ -228,7 +246,7 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
           <Botao cls="bct-pjx-cartao" onClick={() => a.propriedades(j)} desc="Abrir"><Ic.ajustes /><b>Propriedades</b><span>Inicialização e compatibilidade</span></Botao>
         </Focusable>
         {aberto && <div className="bct-op-veu" />}
-        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-xbox" fechar={fechar} cab u={u} atualizar={abrirUp} />}
+        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-xbox" fechar={fechar} cab u={u} atualizar={abrirUp} ver={ver} />}
         {janela}
       </div>
     );
@@ -248,7 +266,7 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
           <div className="bct-pjs-sub"><span><Ic.relogio />{horas(j)}</span><span><Ic.calendario />{quando(j.ultimo)}</span></div>
           <Focusable className="bct-pjs-lista" flow-children="column">
             <Botao cls="bct-pjs-iniciar" onClick={() => a.jogar(j)} desc="Iniciar" inicial><Ic.jogar />Iniciar</Botao>
-            {opcoesDo(j, a, u, abrirUp).map((o, i) => (
+            {opcoesDo(j, a, u, abrirUp, ver).map((o, i) => (
               <Botao key={o.nome} cls={`bct-pjs-op bct-op-${i}`} onClick={o.f} desc="Abrir"><o.ic />{o.longo ?? o.nome}</Botao>
             ))}
           </Focusable>
@@ -279,7 +297,7 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
           <Botao cls="bct-pr-vidro bct-pjr-cartao" onClick={() => a.propriedades(j)} desc="Abrir"><b>Propriedades</b><span>Inicialização e compatibilidade</span></Botao>
         </Focusable>
         {aberto && <div className="bct-op-veu" />}
-        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-pr" fechar={fechar} u={u} atualizar={abrirUp} />}
+        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-pr" fechar={fechar} u={u} atualizar={abrirUp} ver={ver} />}
         {janela}
       </div>
     );
@@ -317,7 +335,7 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
         </Botao>
       </Focusable>
       {aberto && <div className="bct-op-veu" />}
-      {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-ps5" fechar={fechar} u={u} atualizar={abrirUp} />}
+      {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-ps5" fechar={fechar} u={u} atualizar={abrirUp} ver={ver} />}
       {janela}
     </div>
   );

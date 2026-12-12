@@ -50,6 +50,9 @@ The interface text is in Brazilian Portuguese.
   Tabs and collections from other plugins (e.g. Abas de Consoles) keep working.
 - **Single game page**: "Play" and the options (controller, properties, achievements, screenshots, favorites,
   hide) live there, in a console-style panel.
+- **Update games through Nexo** (optional): with the Nexo launcher and its nexo-ponte plugin, games with a new
+  version get an "Update" badge and an "Update" option with progress and Cancel. With Nexo 1.7.1 and nexo-ponte
+  0.2.0, the game's "•••" menu also offers **Switch version** and **Delete old versions**. Without them, nothing changes.
 - Steam's **side menu** follows the theme.
 - **Loading screen** when a game starts: the game's card with a spinning ring, gone when the game opens.
 

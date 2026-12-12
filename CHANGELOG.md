@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 — 12/12/2026
+
+- **Versões instaladas pelo Nexo** (opcional; precisa do Nexo 1.7.1 e da nexo-ponte 0.2.0): nos "•••" de todo jogo do Nexo, "Trocar versão" (escolhe qual versão instalada o jogo abre, sem apagar nada) e "Apagar versões antigas" (caixas de marcar pelo controle, a versão em uso protegida, confirmação com o espaço liberado). Sem a ponte nova, as opções não aparecem.
+- **Selo "Update" também fora da Biblioteca**: coleções, listas e os recentes da Home do Steam, em todos os temas.
+
 ## 0.7.1 — 09/12/2026
 
 - **Ajustes do painel voltam a valer nas telas do tema**: cor de destaque (também na cor de foco), fonte, tamanho do texto e cantos das capas agora mudam a Home, a página do jogo, as opções e os cards da Biblioteca. Trocar Home do tema/do Steam, música e sons aplica na hora.

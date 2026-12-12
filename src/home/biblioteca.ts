@@ -309,6 +309,16 @@ function marcarSelo(doc: Document, alvo: HTMLElement, id: number | null) {
   if (s.textContent !== TEXTO_SELO) s.textContent = TEXTO_SELO;
 }
 
+/** Selo num card fora da Biblioteca: acha o appid pela imagem da capa. */
+function seloFora(doc: Document, alvo: HTMLElement | null) {
+  if (!alvo) return;
+  const img = alvo.querySelector("img") as HTMLImageElement | null;
+  const id = img ? idDaImagem(img.currentSrc || img.src) : null;
+  if (id == null && !alvo.querySelector(":scope > .bct-up")) return;
+  if (getComputedStyle(alvo).position === "static") alvo.style.position = "relative";
+  marcarSelo(doc, alvo, id);
+}
+
 /** Card de jogo do Steam: arte quadrada dentro da capa + nome logo depois da caixa. */
 function decorarCartao(doc: Document, caixa: HTMLElement, capaSel: string) {
   const capa = caixa.querySelector(capaSel) as HTMLElement | null;
@@ -352,12 +362,22 @@ function passar() {
   try {
     const rs = sel("Biblioteca.Raiz");
     const raiz = rs ? doc.querySelector(rs) : null;
-    if (!raiz) return;
-    acharGrades(raiz);
     const caixa = sel("Cartao.Caixa");
     const capa = sel("Cartao.Capa");
-    if (caixa && capa) raiz.querySelectorAll(caixa).forEach((c) => decorarCartao(doc, c as HTMLElement, capa));
-    raiz.querySelectorAll(".abasbc-bloco").forEach((b) => decorarBloco(doc, b as HTMLElement));
+    if (raiz) {
+      acharGrades(raiz);
+      if (caixa && capa) raiz.querySelectorAll(caixa).forEach((c) => decorarCartao(doc, c as HTMLElement, capa));
+      raiz.querySelectorAll(".abasbc-bloco").forEach((b) => decorarBloco(doc, b as HTMLElement));
+    }
+    // Fora da Biblioteca (resultados da busca, coleções, "recentes" da Home do Steam...): só o selo "Update"
+    // na capa, sem mexer no desenho do card (pedido de 10/12: a busca não mostrava o selo).
+    if (caixa && capa)
+      doc.querySelectorAll(caixa).forEach((c) => {
+        if (raiz && raiz.contains(c)) return;
+        seloFora(doc, (c as HTMLElement).querySelector(capa) as HTMLElement | null);
+      });
+    const midia = sel("Carrossel.Midia");
+    if (midia) doc.querySelectorAll(midia).forEach((m) => seloFora(doc, m as HTMLElement));
   } catch {
     /* a biblioteca fica como o Steam desenhou */
   }
