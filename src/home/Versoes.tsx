@@ -10,7 +10,7 @@ import { Focusable } from "@decky/ui";
 import { useEffect, useRef, useState } from "react";
 import { Botao, focar } from "./Home";
 import { Ic } from "./icones";
-import { Versao, apagarVersoes, consultarNexo, listarVersoes, usarVersao } from "./nexo";
+import { Versao, apagarVersoes, consultarNexo, listarVersoes, textoRecusa, usarVersao } from "./nexo";
 import { Jogo, Layout } from "./tipos";
 
 export type ModoVersoes = "trocar" | "apagar";
@@ -21,7 +21,7 @@ const MOTIVOS: Record<string, string> = {
   jogo_aberto: "Feche o jogo antes.",
   sem_ponte: "O Nexo não respondeu. Tente de novo em instantes.",
   nexo_antigo: "Atualize o Nexo para usar esta opção.",
-  nao_instalado: "Este jogo não está instalado pelo Nexo.",
+  nao_instalado: "Isto não está instalado pelo Nexo.",
   em_uso: "A versão em uso não pode ser apagada.",
 };
 
@@ -50,8 +50,10 @@ export function JanelaVersoes({ j, id, modo, layout, fechar, inicial }: { j: Jog
   const carregar = async () => {
     const r = await listarVersoes(id);
     if (!vivo.current) return;
-    if (!r) {
-      setFinal({ ok: false, texto: MOTIVOS.sem_ponte });
+    if (!r.ok) {
+      const texto = await textoRecusa(r, MOTIVOS, "Não deu para ler as versões instaladas.");
+      if (!vivo.current) return;
+      setFinal({ ok: false, texto });
       setFase("fim");
       return;
     }
@@ -65,10 +67,11 @@ export function JanelaVersoes({ j, id, modo, layout, fechar, inicial }: { j: Jog
     if (v.em_uso) return;
     setFase("rodando");
     const r = await usarVersao(id, v.tag);
+    const recusa = r.ok ? "" : await textoRecusa(r, MOTIVOS, "Não deu para trocar a versão.");
     if (!vivo.current) return;
     setFinal(r.ok
-      ? { ok: true, texto: `Agora o jogo abre a versão ${r.para || v.tag}. A outra continua instalada.` }
-      : { ok: false, texto: MOTIVOS[r.motivo || ""] || r.msg || "Não deu para trocar a versão." });
+      ? { ok: true, texto: `Agora vale a versão ${r.para || v.tag}. A outra continua instalada.` }
+      : { ok: false, texto: recusa });
     setFase("fim");
     consultarNexo();
   };
@@ -85,11 +88,12 @@ export function JanelaVersoes({ j, id, modo, layout, fechar, inicial }: { j: Jog
   const apagar = async () => {
     setFase("rodando");
     const r = await apagarVersoes(id, escolhidas.map((v) => v.tag));
+    const recusa = r.apagadas.length ? "" : await textoRecusa(r, MOTIVOS, "Nenhuma versão foi apagada.");
     if (!vivo.current) return;
     const n = r.apagadas.length;
     let texto = n
       ? `${n === 1 ? "1 versão apagada" : `${n} versões apagadas`}: ${tamanho(r.bytes)} liberados.`
-      : MOTIVOS[r.motivo || ""] || r.msg || "Nenhuma versão foi apagada.";
+      : recusa;
     if (n && r.recusadas.length) texto += ` ${r.recusadas.length} não pôde ser apagada.`;
     setFinal({ ok: n > 0, texto });
     setFase("fim");
@@ -111,7 +115,7 @@ export function JanelaVersoes({ j, id, modo, layout, fechar, inicial }: { j: Jog
         {fase === "lista" && (
           <>
             <div className="bct-upj-txt"><b>{titulo}</b>
-              <small>{modo === "trocar" ? "Escolha a versão que o jogo vai abrir. Nada é apagado." : "Marque as versões que quer apagar. A versão em uso não pode ser apagada."}</small>
+              <small>{modo === "trocar" ? "Escolha a versão que vai ser usada. Nada é apagado." : "Marque as versões que quer apagar. A versão em uso não pode ser apagada."}</small>
             </div>
             <Focusable className="bct-vr-lista" flow-children="column">
               {lista.map((v, i) => {

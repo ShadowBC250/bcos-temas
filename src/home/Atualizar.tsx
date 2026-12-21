@@ -3,14 +3,14 @@
  * Fase 4 da integração com o Nexo: "Atualizar (x → y)" nas opções da página do jogo abre esta janela.
  *   1. confirmação (versões, tempo estimado) — ou aviso se falta um arquivo que só o Nexo escolhe;
  *   2. barra de progresso (consulta a nexo-ponte a cada 1 s só enquanto a janela está aberta);
- *   3. resultado curto: "Jogo atualizado (de → para)", "Atualização cancelada" ou o erro.
+ *   3. resultado curto: "Atualizado (de → para)", "Atualização cancelada" ou o erro.
  * B fecha a janela a qualquer momento; a atualização continua em segundo plano (processo da ponte).
  */
 import { Focusable } from "@decky/ui";
 import { useEffect, useRef, useState } from "react";
 import { Botao, focar } from "./Home";
 import { Ic } from "./icones";
-import { InfoUpdate, Progresso, cancelarAtualizacao, consultarNexo, iniciarAtualizacao, lerProgresso } from "./nexo";
+import { InfoUpdate, Progresso, cancelarAtualizacao, consultarNexo, iniciarAtualizacao, lerProgresso, textoRecusa } from "./nexo";
 import { Jogo, Layout } from "./tipos";
 
 const ETAPAS: Record<string, string> = {
@@ -24,11 +24,11 @@ const ETAPAS: Record<string, string> = {
 
 const MOTIVOS: Record<string, string> = {
   ocupado: "Outra atualização já está em andamento. Espere ela terminar.",
-  jogo_aberto: "Feche o jogo antes de atualizar.",
+  jogo_aberto: "Feche o jogo ou emulador antes de atualizar.",
   cancelado: "Atualização cancelada. A versão anterior continua valendo.",
   sem_ponte: "O Nexo não respondeu. Tente de novo em instantes.",
   nexo_antigo: "Atualize o Nexo para usar esta opção.",
-  nao_instalado: "Este jogo não está instalado pelo Nexo.",
+  nao_instalado: "Isto não está instalado pelo Nexo.",
 };
 
 export type Fase = "confirmar" | "falta" | "rodando" | "fim";
@@ -88,7 +88,7 @@ export function JanelaAtualizar({ j, u, layout, fechar, inicial }: { j: Jogo; u:
         const ok = r.ok === true;
         const de = r.de || u.atual, para = r.para || u.nova;
         const texto = ok
-          ? `Jogo atualizado (${de ? `${de} → ` : ""}${para})`
+          ? `Atualizado (${de ? `${de} → ` : ""}${para})`
           : MOTIVOS[r.motivo || ""] || curto(r.msg) || "A atualização não terminou. A versão anterior continua valendo.";
         setFinal({ ok, texto });
         setFase("fim");
@@ -110,7 +110,9 @@ export function JanelaAtualizar({ j, u, layout, fechar, inicial }: { j: Jogo; u:
     if (!vivo.current) return;
     tarefa.current = r.tarefa ?? null;
     if (!r.ok) {
-      setFinal({ ok: false, texto: MOTIVOS[r.motivo || ""] || curto(r.msg) || "Não deu para começar a atualização." });
+      const texto = await textoRecusa(r, MOTIVOS, "Não deu para começar a atualização.");
+      if (!vivo.current) return;
+      setFinal({ ok: false, texto });
       setFase("fim");
       return;
     }

@@ -17,6 +17,7 @@ import { findSP } from "@decky/ui";
 import { resolverNome } from "../motor/seletores";
 import { jogoPorId } from "./dados";
 import { Layout } from "./tipos";
+import { cssMenuSteam } from "./menuSteam";
 import { aoMudarNexo, CSS_SELO, TEXTO_SELO, updateDe } from "./nexo";
 
 type Medidas = { colunas: number; vaoColuna: number; vaoLinha: number; rotulo: number; minimo: number };
@@ -326,8 +327,11 @@ function decorarCartao(doc: Document, caixa: HTMLElement, capaSel: string) {
   if (!capa || !img) return;
   const id = idDaImagem(img.currentSrc || img.src);
   marcarSelo(doc, capa, id);
-  if (capa.dataset.bctId === String(id) && caixa.nextElementSibling?.classList.contains("bct-cq-nome")) return; // já feito
-  capa.dataset.bctId = String(id);
+  // Chave = jogo + arte atual: trocar a arte (ex.: SteamGridDB) muda a URL (?v=...) e o card é refeito na hora.
+  const jj = id != null ? jogoPorId(id) : null;
+  const chave = `${id}|${jj?.hero ?? ""}|${jj?.logo ?? ""}`;
+  if (capa.dataset.bctId === chave && caixa.nextElementSibling?.classList.contains("bct-cq-nome")) return; // já feito
+  capa.dataset.bctId = chave;
   capa.querySelector(":scope > .bct-cq")?.remove();
   if (id != null) {
     const a = arte(doc, id);
@@ -347,8 +351,10 @@ function decorarCartao(doc: Document, caixa: HTMLElement, capaSel: string) {
 function decorarBloco(doc: Document, bloco: HTMLElement) {
   const img = bloco.querySelector(":scope > img") as HTMLImageElement | null;
   const id = img ? idDaImagem(img.currentSrc || img.src) : null;
-  if (bloco.dataset.bctId === String(id)) return;
-  bloco.dataset.bctId = String(id);
+  const jj = id != null ? jogoPorId(id) : null;
+  const chave = `${id}|${jj?.hero ?? ""}|${jj?.logo ?? ""}`;
+  if (bloco.dataset.bctId === chave) return;
+  bloco.dataset.bctId = chave;
   bloco.querySelector(":scope > .bct-cq")?.remove();
   if (id == null) return;
   const a = arte(doc, id);
@@ -397,6 +403,7 @@ function css(l: Layout): string {
   const C = `${R} ${caixa}`;
   const raio = l === "ps5" ? 16 : l === "xbox" ? 4 : l === "prisma" ? 22 : 12;
   const base = `
+${cssMenuSteam(l)}
 ${brilho ? `${R} ${brilho} { display: none !important; }` : ""}
 ${C} { height: auto !important; aspect-ratio: 1 / 1; overflow: visible !important; border: none !important; outline: none !important;
   animation: none !important; filter: none !important; box-shadow: 0 4px 10px rgba(0,0,0,.35) !important; border-radius: var(--bct-raio-u, ${raio}px);

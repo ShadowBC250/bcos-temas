@@ -42,6 +42,12 @@ measured on a modest machine (AMD BC-250 running CachyOS): no heavy blur, filter
 
 The interface text is in Brazilian Portuguese.
 
+| Switch emulator (Nebulosa) | Updates list (Prisma) |
+|---|---|
+| <img src="docs/prints/nebulosa-emulador.jpg" width="440"> | <img src="docs/prints/prisma-atualizacoes.jpg" width="440"> |
+
+<sub>The emulator and updates screens above use sample data.</sub>
+
 ## Features
 
 **Screens**
@@ -53,6 +59,11 @@ The interface text is in Brazilian Portuguese.
 - **Update games through Nexo** (optional): with the Nexo launcher and its nexo-ponte plugin, games with a new
   version get an "Update" badge and an "Update" option with progress and Cancel. With Nexo 1.7.1 and nexo-ponte
   0.2.0, the game's "•••" menu also offers **Switch version** and **Delete old versions**. Without them, nothing changes.
+- **Emulators and updates** (optional; needs Nexo 1.7.2 and nexo-ponte 0.3.0): for a PS5 game that Nexo runs
+  through an emulator, **Switch emulator** picks which one opens it. On the Home, a corner notice shows how many
+  updates are available and opens the list of games and emulators, to update one at a time.
+- **Your plugins' options**: "More options", at the end of the game's "•••" menu, brings what other plugins add to
+  Steam's menu (e.g. SteamGridDB's "Change Game Artwork..."), in the theme's style.
 - Steam's **side menu** follows the theme.
 - **Loading screen** when a game starts: the game's card with a spinning ring, gone when the game opens.
 

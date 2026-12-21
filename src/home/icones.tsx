@@ -33,6 +33,7 @@ export const Ic = {
   pontos: () => <Svg><circle cx="5.5" cy="12" r="1.6" fill="currentColor" /><circle cx="12" cy="12" r="1.6" fill="currentColor" /><circle cx="18.5" cy="12" r="1.6" fill="currentColor" /></Svg>,
   wifi: () => <Svg><path d="M3 9.5a13 13 0 0 1 18 0M6 12.8a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0" {...S} /><circle cx="12" cy="19" r="1" fill="currentColor" /></Svg>,
   usuario: () => <Svg><circle cx="12" cy="9" r="3.8" {...S} /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" {...S} /></Svg>,
+  estrelaCheia: () => <Svg><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" {...S} fill="currentColor" /></Svg>,
   estrela: () => <Svg><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" {...S} /></Svg>,
   olho: () => <Svg><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" {...S} /><circle cx="12" cy="12" r="2.8" {...S} /><path d="M4 20 20 4" {...S} /></Svg>,
   camera: () => <Svg><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z" {...S} /><circle cx="12" cy="13" r="3.3" {...S} /></Svg>,

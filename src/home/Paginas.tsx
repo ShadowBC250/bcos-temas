@@ -12,13 +12,16 @@
  *   ps5 = menu flutuante ao lado do "•••"; xbox = painel lateral à direita ("Gerenciar jogo");
  *   switch = as opções já ficam na lista ao lado da capa.
  */
-import { Focusable } from "@decky/ui";
+import { Focusable, findSP } from "@decky/ui";
 import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
 import { Avatar, Botao, Capa, Hero, esconder, focar, horas, quando, useFocoInicial, useRelogio } from "./Home";
 import { Ic } from "./icones";
 import { JanelaAtualizar, textoOpcao } from "./Atualizar";
 import { JanelaVersoes, ModoVersoes } from "./Versoes";
-import { InfoUpdate, useNexoVersoes, useUpdate } from "./nexo";
+import { JanelaEmulador } from "./Emuladores";
+import { favoritoDe } from "./dados";
+import { abrirMenuSteam, temMenuSteam } from "./menuSteam";
+import { Emulado, InfoUpdate, useEmulado, useNexoVersoes, useUpdate } from "./nexo";
 import { Contexto, Jogo, Layout } from "./tipos";
 
 const COLUNAS: Record<Layout, number> = { ps5: 7, xbox: 6, switch: 6, prisma: 7 };
@@ -140,32 +143,42 @@ export function BibliotecaConsole({ ctx, todos, layout, focoInicial = 0 }: BibPr
 
 /* ================================================================ Página do jogo */
 type JogoProps = { ctx: Contexto; jogo: Jogo; layout: Layout; opcoesAbertas?: boolean };
-type Opcao = { ic: () => ReactNode; nome: string; desc: string; f: () => void; longo?: string };
+type Opcao = { ic: () => ReactNode; nome: string; desc: string; f: () => void; longo?: string; ativo?: boolean };
+/** Estado do favorito do jogo aberto (a opção muda de nome e a estrela fica na cor de destaque). */
+type Fav = { on: boolean; alternar: () => void };
 
-type Ver = ((m: ModoVersoes) => void) | null | undefined;
+/** Janelas do Nexo que as opções abrem; só vem o que vale para este jogo. */
+type Ver = { versoes?: (m: ModoVersoes) => void; emulador?: { nome: string; ausente: boolean; abrir: () => void } } | null | undefined;
 
-function opcoesDo(j: Jogo, a: Contexto["acoes"], u?: InfoUpdate | null, atualizar?: () => void, ver?: Ver): Opcao[] {
+function opcoesDo(j: Jogo, a: Contexto["acoes"], u?: InfoUpdate | null, atualizar?: () => void, ver?: Ver, fav?: Fav): Opcao[] {
   // "Atualizar" só existe com a nexo-ponte e uma versão nova do Nexo para este jogo (fica em 1º).
   const up: Opcao[] = u && atualizar ? [{ ic: Ic.baixar, nome: "Atualizar", desc: textoOpcao(u), f: atualizar, longo: `Atualizar (${textoOpcao(u)})` }] : [];
   // Versões instaladas pelo Nexo (só com a ponte que tem o recurso "versoes").
-  const vs: Opcao[] = ver ? [
-    { ic: Ic.trocar, nome: "Trocar versão", desc: "Escolher qual versão instalada o jogo abre", f: () => ver("trocar") },
-    { ic: Ic.lixeira, nome: "Apagar versões antigas", desc: "Liberar espaço das versões que não usa", f: () => ver("apagar") },
+  const versoes = ver?.versoes;
+  const vs: Opcao[] = versoes ? [
+    { ic: Ic.trocar, nome: "Trocar versão", desc: "Escolher qual versão instalada usar", f: () => versoes("trocar") },
+    { ic: Ic.lixeira, nome: "Apagar versões antigas", desc: "Liberar espaço das versões que não usa", f: () => versoes("apagar") },
   ] : [];
+  const em: Opcao[] = ver?.emulador ? [{ ic: Ic.trocar, nome: "Trocar emulador", desc: ver.emulador.ausente ? "O escolhido foi desinstalado: escolha outro" : ver.emulador.nome ? `Em uso: ${ver.emulador.nome}` : "Escolher em qual emulador o jogo abre", f: ver.emulador.abrir }] : [];
   return [
     ...up,
+    ...em,
     ...vs,
     { ic: Ic.controle, nome: "Configurar controle", desc: "Botões e perfil deste jogo", f: () => a.controle(j) },
     { ic: Ic.ajustes, nome: "Propriedades", desc: "Inicialização, compatibilidade e atalho", f: () => a.propriedades(j) },
     { ic: Ic.trofeu, nome: "Conquistas", desc: "Seu progresso", f: () => a.conquistas(j) },
     { ic: Ic.camera, nome: "Capturas de tela", desc: "Fotos e vídeos (Mídia do Steam)", f: () => a.capturas(j) },
-    { ic: Ic.estrela, nome: "Favoritos", desc: "Adicionar ou tirar dos favoritos", f: () => a.favorito(j) },
+    fav?.on
+      ? { ic: Ic.estrelaCheia, nome: "Remover dos favoritos", desc: "Este jogo está nos favoritos", f: fav.alternar, ativo: true }
+      : { ic: Ic.estrela, nome: "Adicionar aos favoritos", desc: "Mostrar este jogo em Favoritos", f: () => (fav ? fav.alternar() : a.favorito(j)) },
     { ic: Ic.olho, nome: "Ocultar da biblioteca", desc: "Some da Home e da Biblioteca", f: () => a.ocultar(j) },
+    // Menu original do Steam: traz os itens que outros plugins põem lá (ex.: SteamGridDB "Alterar Arte do Jogo...")
+    ...(temMenuSteam() ? [{ ic: Ic.pontos, nome: "Mais opções", desc: "Opções dos seus plugins (ex.: alterar a arte do jogo)", f: () => void abrirMenuSteam(j.id, findSP()?.document) }] : []),
   ];
 }
 
 /** Painel de opções dentro da página (PS5 e Xbox). B fecha e volta ao botão que abriu. */
-function PainelOpcoes({ j, a, cls, fechar, cab, u, atualizar, ver }: { j: Jogo; a: Contexto["acoes"]; cls: string; fechar: () => void; cab?: boolean; u?: InfoUpdate | null; atualizar?: () => void; ver?: Ver }) {
+function PainelOpcoes({ j, a, cls, fechar, cab, u, atualizar, ver, fav }: { j: Jogo; a: Contexto["acoes"]; cls: string; fechar: () => void; cab?: boolean; u?: InfoUpdate | null; atualizar?: () => void; ver?: Ver; fav?: Fav }) {
   return (
     <Focusable className={`bct-op ${cls}`} flow-children="column" onCancelButton={fechar} onCancelActionDescription="Fechar">
       {cab && (
@@ -174,8 +187,8 @@ function PainelOpcoes({ j, a, cls, fechar, cab, u, atualizar, ver }: { j: Jogo; 
           <div><b>{j.nome}</b><span>Gerenciar jogo</span></div>
         </div>
       )}
-      {opcoesDo(j, a, u, atualizar, ver).map((o, i) => (
-        <Botao key={o.nome} cls={`bct-op-item bct-op-${i}`} onClick={o.f} desc="Abrir" inicial={i === 0}>
+      {opcoesDo(j, a, u, atualizar, ver, fav).map((o, i) => (
+        <Botao key={i} cls={`bct-op-item bct-op-${i}${o.ativo ? " bct-op-on" : ""}`} onClick={o.f} desc="Abrir" inicial={i === 0}>
           <o.ic /><span className="bct-op-txt"><b>{o.nome}</b><small>{o.desc}</small></span>
         </Botao>
       ))}
@@ -208,18 +221,29 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
     if (aberto) {
       jaAbriu.current = true;
       focar(".bct-op .bct-op-0");
-    } else if (jaAbriu.current && !janelaUp && !janelaVer) focar(".bct-ps5-mais, .bct-pjx-bt-ger, .bct-pjr-mais");
+    } else if (jaAbriu.current && !janelaUp && !janelaVer && !janelaEmu) focar(".bct-ps5-mais, .bct-pjx-bt-ger, .bct-pjr-mais");
   }, [aberto]);
+  // Favorito com estado: lê da coleção do Steam e redesenha ao trocar
+  const [favOn, setFavOn] = useState(() => favoritoDe(j.id));
+  const fav: Fav = { on: favOn, alternar: () => { a.favorito(j); setFavOn(!favOn); setTimeout(() => setFavOn(favoritoDe(j.id)), 400); } };
   // Trocar versão / Apagar versões antigas (Nexo, contrato 2b)
   const nid = useNexoVersoes(j.id);
   const [janelaVer, setJanelaVer] = useState<{ id: string; modo: ModoVersoes } | null>(null);
-  const ver: Ver = nid ? (m) => { setJanelaVer({ id: nid, modo: m }); setAberto(false); } : null;
+  // Trocar emulador (Nexo, contrato 2c). Guarda os dados de quando abriu: a lista não muda por baixo da janela.
+  const emulado = useEmulado(j.id);
+  const [janelaEmu, setJanelaEmu] = useState<Emulado | null>(null);
+  const ver: Ver = {
+    versoes: nid ? (m) => { setJanelaVer({ id: nid, modo: m }); setAberto(false); } : undefined,
+    emulador: emulado ? { nome: emulado.lista.find((m) => m.id === emulado.emulador)?.nome ?? "", ausente: emulado.ausente, abrir: () => { setJanelaEmu(emulado); setAberto(false); } } : undefined,
+  };
   const fecharVer = () => {
     setJanelaVer(null);
+    setJanelaEmu(null);
     focar(".bct-ps5-mais, .bct-pjx-bt-ger, .bct-pjr-mais, .bct-pjs-iniciar");
   };
   const janela = janelaUp ? <JanelaAtualizar j={j} u={janelaUp} layout={layout} fechar={fecharUp} />
-    : janelaVer ? <JanelaVersoes j={j} id={janelaVer.id} modo={janelaVer.modo} layout={layout} fechar={fecharVer} /> : null;
+    : janelaVer ? <JanelaVersoes j={j} id={janelaVer.id} modo={janelaVer.modo} layout={layout} fechar={fecharVer} />
+    : janelaEmu ? <JanelaEmulador j={j} e={janelaEmu} layout={layout} fechar={fecharVer} /> : null;
 
   if (layout === "xbox") {
     return (
@@ -246,7 +270,7 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
           <Botao cls="bct-pjx-cartao" onClick={() => a.propriedades(j)} desc="Abrir"><Ic.ajustes /><b>Propriedades</b><span>Inicialização e compatibilidade</span></Botao>
         </Focusable>
         {aberto && <div className="bct-op-veu" />}
-        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-xbox" fechar={fechar} cab u={u} atualizar={abrirUp} ver={ver} />}
+        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-xbox" fechar={fechar} cab u={u} atualizar={abrirUp} ver={ver} fav={fav} />}
         {janela}
       </div>
     );
@@ -266,8 +290,8 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
           <div className="bct-pjs-sub"><span><Ic.relogio />{horas(j)}</span><span><Ic.calendario />{quando(j.ultimo)}</span></div>
           <Focusable className="bct-pjs-lista" flow-children="column">
             <Botao cls="bct-pjs-iniciar" onClick={() => a.jogar(j)} desc="Iniciar" inicial><Ic.jogar />Iniciar</Botao>
-            {opcoesDo(j, a, u, abrirUp, ver).map((o, i) => (
-              <Botao key={o.nome} cls={`bct-pjs-op bct-op-${i}`} onClick={o.f} desc="Abrir"><o.ic />{o.longo ?? o.nome}</Botao>
+            {opcoesDo(j, a, u, abrirUp, ver, fav).map((o, i) => (
+              <Botao key={i} cls={`bct-pjs-op bct-op-${i}${o.ativo ? " bct-op-on" : ""}`} onClick={o.f} desc="Abrir"><o.ic />{o.longo ?? o.nome}</Botao>
             ))}
           </Focusable>
         </div>
@@ -297,7 +321,7 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
           <Botao cls="bct-pr-vidro bct-pjr-cartao" onClick={() => a.propriedades(j)} desc="Abrir"><b>Propriedades</b><span>Inicialização e compatibilidade</span></Botao>
         </Focusable>
         {aberto && <div className="bct-op-veu" />}
-        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-pr" fechar={fechar} u={u} atualizar={abrirUp} ver={ver} />}
+        {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-pr" fechar={fechar} u={u} atualizar={abrirUp} ver={ver} fav={fav} />}
         {janela}
       </div>
     );
@@ -335,7 +359,7 @@ export function JogoConsole({ ctx, jogo: j, layout, opcoesAbertas = false }: Jog
         </Botao>
       </Focusable>
       {aberto && <div className="bct-op-veu" />}
-      {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-ps5" fechar={fechar} u={u} atualizar={abrirUp} ver={ver} />}
+      {aberto && <PainelOpcoes j={j} a={a} cls="bct-op-ps5" fechar={fechar} u={u} atualizar={abrirUp} ver={ver} fav={fav} />}
       {janela}
     </div>
   );

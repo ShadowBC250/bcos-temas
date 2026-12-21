@@ -72,6 +72,14 @@ export function lerTodos(): Jogo[] {
 }
 
 /** Um jogo pelo appid (Steam ou atalho), ou null. */
+export function favoritoDe(id: number): boolean {
+  try {
+    return !!collectionStore.GetCollection("favorite")?.apps?.has(id);
+  } catch {
+    return false;
+  }
+}
+
 export function jogoPorId(id: number): Jogo | null {
   try {
     const ov = appStore.GetAppOverviewByAppID(id);

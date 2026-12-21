@@ -14,6 +14,7 @@
 import { findSP, Focusable } from "@decky/ui";
 import { CSSProperties, ReactNode, useEffect, useRef, useState } from "react";
 import { Ic } from "./icones";
+import { AvisoUpdates, TelaUpdates } from "./Emuladores";
 import { TEXTO_SELO, useUpdate } from "./nexo";
 import { Contexto, Jogo, Layout } from "./tipos";
 
@@ -121,23 +122,25 @@ export function Avatar({ src, cls }: { src: string | null; cls: string }) {
   return <div className={cls}>{src ? <img src={src} onError={esconder} /> : <Ic.usuario />}</div>;
 }
 
-type Props = { ctx: Contexto; layout: Layout; focoInicial?: number; aoFocar?: (j: Jogo | null) => void };
+type Props = { ctx: Contexto; layout: Layout; focoInicial?: number; aoFocar?: (j: Jogo | null) => void; updatesAbertos?: boolean };
 
-export function HomeConsole({ ctx, layout, focoInicial = 0, aoFocar }: Props) {
+export function HomeConsole({ ctx, layout, focoInicial = 0, aoFocar, updatesAbertos = false }: Props) {
+  const [updates, setUpdates] = useState(updatesAbertos);
   const [foco, setFoco] = useState(focoInicial);
   const hora = useRelogio();
   const n = ctx.jogos.length;
   const j: Jogo | null = foco < n ? ctx.jogos[foco] : null;
   useEffect(() => aoFocar?.(j), [j?.id]);
   useFocoInicial(".bct-hp-item.bct-sel");
-  const p = { ctx, foco, setFoco, hora, j, n };
+  if (updates) return <TelaUpdates layout={layout} hero={j?.hero ?? ""} fechar={() => { setUpdates(false); focar(".bct-aviso, .bct-hp-item.bct-sel"); }} />;
+  const p = { ctx, foco, setFoco, hora, j, n, aviso: <AvisoUpdates layout={layout} abrir={() => setUpdates(true)} /> };
   if (layout === "xbox") return <Xbox {...p} />;
   if (layout === "switch") return <Switch {...p} />;
   if (layout === "prisma") return <Prisma {...p} />;
   return <Ps5 {...p} />;
 }
 
-type P = { ctx: Contexto; foco: number; setFoco: (i: number) => void; hora: string; j: Jogo | null; n: number };
+type P = { ctx: Contexto; foco: number; setFoco: (i: number) => void; hora: string; j: Jogo | null; n: number; aviso: ReactNode };
 
 /** Fila de capas: o item focado recebe .bct-sel (estado próprio, igual na prévia e no Steam). */
 function Fila({ p, cls, extra, rotulo }: { p: P; cls: string; extra: ReactNode; rotulo?: "dentro" | "pilula" }) {
@@ -195,6 +198,7 @@ function Ps5(p: P) {
         <Botao cls="bct-ps5-aba bct-on" onClick={a.biblioteca} desc="Biblioteca">Jogos</Botao>
         <Botao cls="bct-ps5-aba" onClick={a.midia} desc="Mídia">Mídia</Botao>
         <div className="bct-hp-mola" />
+        {p.aviso}
         <Botao cls="bct-ps5-ic" onClick={a.pesquisar} desc="Pesquisar"><Ic.lupa /></Botao>
         <Botao cls="bct-ps5-ic" onClick={a.configuracoes} desc="Configurações"><Ic.engrenagem /></Botao>
         <Botao cls="bct-ps5-ic bct-ps5-perfil" onClick={a.amigos} desc="Amigos"><Avatar src={ctx.avatar} cls="bct-ps5-avatar" /></Botao>
@@ -212,7 +216,6 @@ function Ps5(p: P) {
       {j && (
         <Focusable className="bct-ps5-acoes" flow-children="row">
           <Botao cls="bct-ps5-jogar" onClick={() => a.jogar(j)} desc="Jogar">Jogar</Botao>
-          <Botao cls="bct-ps5-mais" onClick={() => a.detalhes(j)} desc="Detalhes"><Ic.pontos /></Botao>
         </Focusable>
       )}
       {j && (
@@ -252,6 +255,7 @@ function Xbox(p: P) {
           <Botao cls="bct-xbox-ic" onClick={a.pesquisar} desc="Pesquisar"><Ic.lupa /></Botao>
           <Botao cls="bct-xbox-ic" onClick={a.configuracoes} desc="Configurações"><Ic.engrenagem /></Botao>
         </div>
+        {p.aviso}
         <div className="bct-xbox-hora">{hora}</div>
       </Focusable>
       <div className="bct-xbox-janela">
@@ -299,11 +303,12 @@ function Switch(p: P) {
   return (
     <div className="bct-hp bct-sw">
       <div className="bct-sw-fundo" />
-      <div className="bct-sw-topo">
+      <Focusable className="bct-sw-topo" flow-children="row">
         <Avatar src={ctx.avatar} cls="bct-sw-avatar" />
         <div className="bct-hp-mola" />
+        {p.aviso}
         <div className="bct-sw-status"><span className="bct-sw-hora">{hora}</span><Ic.wifi /><span className="bct-sw-bateria"><i /></span></div>
-      </div>
+      </Focusable>
       <div className="bct-sw-janela">
         <Fila p={p} cls="bct-sw-fila" rotulo="pilula" extra={<div className="bct-hp-bib"><Ic.biblioteca /></div>} />
       </div>
@@ -350,6 +355,7 @@ function Prisma(p: P) {
         <Botao cls="bct-pr-ic" onClick={a.energia} desc="Energia"><Ic.energia /></Botao>
       </Focusable>
       <Focusable className="bct-pr-col" flow-children="column">
+      {p.aviso}
       {j && (
         <div className="bct-pr-destaque" key={"d" + j.id}>
           {j.logo ? <img src={j.logo} className="bct-pr-logo" onError={esconder} /> : <div className="bct-pr-titulo">{j.nome}</div>}
@@ -359,7 +365,6 @@ function Prisma(p: P) {
           </div>
           <Focusable className="bct-pr-acoes" flow-children="row">
             <Botao cls="bct-pr-jogar" onClick={() => a.jogar(j)} desc="Jogar"><Ic.jogar />Jogar</Botao>
-            <Botao cls="bct-pr-vidro bct-pr-mais" onClick={() => a.detalhes(j)} desc="Detalhes"><Ic.pontos /></Botao>
           </Focusable>
         </div>
       )}

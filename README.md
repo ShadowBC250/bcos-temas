@@ -41,6 +41,12 @@ em loop.
 
 <p align="center"><img src="docs/prints/prisma-home.jpg" width="820"><br><sub>Prisma, o tema novo da 0.7.0</sub></p>
 
+| Trocar emulador (Nebulosa) | Lista de atualizações (Prisma) |
+|---|---|
+| <img src="docs/prints/nebulosa-emulador.jpg" width="440"> | <img src="docs/prints/prisma-atualizacoes.jpg" width="440"> |
+
+<sub>As telas de emulador e de atualizações acima usam dados de exemplo.</sub>
+
 ## Funcionalidades
 
 **Telas**
@@ -54,6 +60,11 @@ em loop.
   nada muda. Com o Nexo 1.7.1 e a nexo-ponte 0.2.0, os "•••" do jogo também trazem **Trocar versão** e
   **Apagar versões antigas** (escolhe a versão instalada que o jogo abre; apaga as antigas mostrando o espaço
   liberado).
+- **Emuladores e atualizações** (opcional; precisa do Nexo 1.7.2 e da nexo-ponte 0.3.0): num jogo de PS5 que o Nexo
+  abre por emulador, **Trocar emulador** escolhe em qual ele abre. Na Home, um aviso no canto mostra quantas
+  atualizações há e abre a lista de jogos e emuladores, para atualizar um por vez.
+- **Opções dos seus plugins**: "Mais opções", no fim do "•••" do jogo, traz o que outros plugins põem no menu do
+  Steam (ex.: "Alterar Arte do Jogo..." do SteamGridDB), com o visual do tema.
 - **Menu lateral** do Steam com o tema.
 - **Tela de carregamento** ao abrir um jogo: o card do jogo com um anel girando, que some quando o jogo abre.
 

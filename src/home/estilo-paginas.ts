@@ -235,4 +235,7 @@ export const CSS_PAGINAS = String.raw`
 .bct-op-pr .bct-op-txt b { font-size: calc(2vh * var(--bct-escala-texto, 1)); }
 .bct-op-pr .bct-op-txt small { font-size: calc(1.5vh * var(--bct-escala-texto, 1)); }
 .bct-op-pr .bct-op-item.gpfocus { background: #fff; color: #17122c; box-shadow: 0 0 2.6vh rgba(255,120,200,.45); }
+
+/* Opção ligada (ex.: jogo nos favoritos): ícone na cor de destaque do tema, também com foco */
+.bct-op-on .bct-ic, .bct-op-on.gpfocus .bct-ic { color: var(--bct-destaque, #f5c518) !important; }
 `;
