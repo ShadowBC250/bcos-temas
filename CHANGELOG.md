@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.2 — 22/12/2026
+
+- **Atalho Favoritos na Home dos 4 temas**: abre direto a coleção Favoritos do Steam. No Nebulosa é uma aba ao lado de "Mídia"; no Arena, no Confete e no Prisma é uma estrela ao lado da Biblioteca.
+- **Visual do tema de volta na Biblioteca, nas coleções, no menu lateral, no menu rápido e no rodapé**: a Steam de dezembro/2026 tirou os nomes das classes que o tema usava. Agora, quando um nome falta, o tema acha a classe pela estrutura do código da própria Steam (`src/motor/classes.ts`). O avatar da Home também voltou.
+- **Confete claro**: topo da Biblioteca sem a faixa cinza, desenhos dos botões do rodapé visíveis e nome legível nos cards sem arte. A aba selecionada do menu rápido usa a cor de cada tema.
+- **Conhecido**: "Mais opções" fica escondido na Steam nova, porque o menu de contexto dela não é mais encontrado (o plugin SteamGridDB 1.8.1 dá erro ao carregar pelo mesmo motivo).
+
 ## 0.8.1 — 15/12/2026
 
 - **Menus do Steam com o visual do tema**: o menu de contexto do jogo (e os outros menus desse tipo) ganha cor, cantos, fonte e foco de cada tema (PS5, Xbox, Switch, Prisma).

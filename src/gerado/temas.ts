@@ -145,7 +145,14 @@ export const TEMAS: Record<string, TemaCompilado> = {
      "qam"
     ],
     ".%Qam.Aba%.%Qam.Selecionada%",
-    "background: var(--bct-aba-sel-fundo); color: var(--bct-aba-sel-texto); border-radius: var(--bct-raio-painel);"
+    "background: var(--bct-aba-sel-fundo) !important; color: var(--bct-aba-sel-texto) !important; border-radius: var(--bct-raio-painel);"
+   ],
+   [
+    [
+     "qam"
+    ],
+    ".%Qam.Aba%.%Qam.Selecionada%.gpfocus",
+    "box-shadow: inset 0 0 0 var(--bct-foco-largura) var(--bct-foco);"
    ],
    [
     [
@@ -398,7 +405,14 @@ export const TEMAS: Record<string, TemaCompilado> = {
      "qam"
     ],
     ".%Qam.Aba%.%Qam.Selecionada%",
-    "background: var(--bct-aba-sel-fundo); color: var(--bct-aba-sel-texto); border-radius: var(--bct-raio-painel);"
+    "background: var(--bct-aba-sel-fundo) !important; color: var(--bct-aba-sel-texto) !important; border-radius: var(--bct-raio-painel);"
+   ],
+   [
+    [
+     "qam"
+    ],
+    ".%Qam.Aba%.%Qam.Selecionada%.gpfocus",
+    "box-shadow: inset 0 0 0 var(--bct-foco-largura) var(--bct-foco);"
    ],
    [
     [
@@ -448,6 +462,48 @@ export const TEMAS: Record<string, TemaCompilado> = {
     ],
     "html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba%.%Paginas.Sel%",
     "background: var(--bct-foco); color: #fff;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Topo.Barra%::before, html[data-bct] .%Biblioteca.Raiz% .%Paginas.Linha%::before, html[data-bct] .%Biblioteca.Raiz% .%Paginas.Linha% > div::before",
+    "background: var(--bct-fundo) !important; backdrop-filter: none !important;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Rodape.Barra% img[src*=\"steaminputglyphs\"]",
+    "background: #2a2a2a; border-radius: 999px; border: 1px solid #2a2a2a;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Biblioteca.Raiz% .%Paginas.Linha% img[src*=\"steaminputglyphs\"]",
+    "background: #2a2a2a; border-radius: 6px;"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Rodape.Barra% svg path",
+    "fill: var(--bct-fundo);"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Rodape.Barra% svg path:first-child",
+    "fill: var(--bct-texto);"
+   ],
+   [
+    [
+     "sp"
+    ],
+    "html[data-bct] .%Cartao.Capa% > span",
+    "color: #fff;"
    ],
    [
     [
@@ -643,7 +699,14 @@ export const TEMAS: Record<string, TemaCompilado> = {
      "qam"
     ],
     ".%Qam.Aba%.%Qam.Selecionada%",
-    "background: var(--bct-aba-sel-fundo); color: var(--bct-aba-sel-texto); border-radius: var(--bct-raio-painel);"
+    "background: var(--bct-aba-sel-fundo) !important; color: var(--bct-aba-sel-texto) !important; border-radius: var(--bct-raio-painel);"
+   ],
+   [
+    [
+     "qam"
+    ],
+    ".%Qam.Aba%.%Qam.Selecionada%.gpfocus",
+    "box-shadow: inset 0 0 0 var(--bct-foco-largura) var(--bct-foco);"
    ],
    [
     [
@@ -888,7 +951,14 @@ export const TEMAS: Record<string, TemaCompilado> = {
      "qam"
     ],
     ".%Qam.Aba%.%Qam.Selecionada%",
-    "background: var(--bct-aba-sel-fundo); color: var(--bct-aba-sel-texto); border-radius: var(--bct-raio-painel);"
+    "background: var(--bct-aba-sel-fundo) !important; color: var(--bct-aba-sel-texto) !important; border-radius: var(--bct-raio-painel);"
+   ],
+   [
+    [
+     "qam"
+    ],
+    ".%Qam.Aba%.%Qam.Selecionada%.gpfocus",
+    "box-shadow: inset 0 0 0 var(--bct-foco-largura) var(--bct-foco);"
    ],
    [
     [

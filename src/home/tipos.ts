@@ -17,6 +17,7 @@ export type Acoes = {
   jogar: (j: Jogo) => void;
   detalhes: (j: Jogo) => void;
   biblioteca: () => void;
+  favoritos: () => void; // direto na coleção Favoritos do Steam
   loja: () => void;
   pesquisar: () => void;
   configuracoes: () => void;

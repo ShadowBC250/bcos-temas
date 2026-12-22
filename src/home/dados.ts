@@ -95,7 +95,9 @@ export const paginaOriginal = new Set<number>();
 export function avatarDoCabecalho(doc: Document): string | null {
   try {
     const m: any = findClassModule((x: any) => typeof x?.CurrentUserAvatar === "string" && typeof x?.Header === "string");
-    const img = doc.querySelector(`.${m.CurrentUserAvatar} img, .${m.Avatar} img`) as HTMLImageElement | null;
+    // Steam de dez/2026: esse módulo não tem mais nome; o cabeçalho segue com id="header" e a foto em /avatars/
+    const seletor = m ? `.${m.CurrentUserAvatar} img, .${m.Avatar} img` : '#header img[src*="/avatars/"]';
+    const img = doc.querySelector(seletor) as HTMLImageElement | null;
     return img?.src || null;
   } catch {
     return null;
@@ -136,6 +138,7 @@ const acoes: Acoes = {
   },
   detalhes: (j) => ir(`/library/app/${j.id}`),
   biblioteca: () => ir("/library"), // a Biblioteca do Steam, com o visual do tema (CSS) e as abas dos plugins (0.5.0)
+  favoritos: () => ir("/library/collection/favorite"),
   loja: () => {
     try {
       Navigation.NavigateToSteamWeb("https://store.steampowered.com/");

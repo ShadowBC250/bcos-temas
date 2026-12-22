@@ -94,10 +94,15 @@ html[data-bct-fx="pulso"] .gpfocus .%Capa.Caixa%::after, html[data-bct-fx="pulso
 }
 
 /* @janelas qam */
+/* !important: a animação do Steam na aba selecionada cobria o fundo (e o ícone sumia no tema claro) */
 .%Qam.Aba%.%Qam.Selecionada% {
-  background: var(--bct-aba-sel-fundo);
-  color: var(--bct-aba-sel-texto);
+  background: var(--bct-aba-sel-fundo) !important;
+  color: var(--bct-aba-sel-texto) !important;
   border-radius: var(--bct-raio-painel);
+}
+
+.%Qam.Aba%.%Qam.Selecionada%.gpfocus {
+  box-shadow: inset 0 0 0 var(--bct-foco-largura) var(--bct-foco);
 }
 
 /* @janelas sp */

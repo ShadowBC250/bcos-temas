@@ -21,6 +21,37 @@ html[data-bct] .%Biblioteca.Raiz% .%Paginas.Aba%.%Paginas.Sel% {
   color: #fff;
 }
 
+/* Topo e faixa das abas: o Steam escurece o fundo com preto a 50%, que no tema claro virava cinza */
+html[data-bct] .%Topo.Barra%::before, html[data-bct] .%Biblioteca.Raiz% .%Paginas.Linha%::before, html[data-bct] .%Biblioteca.Raiz% .%Paginas.Linha% > div::before {
+  background: var(--bct-fundo) !important;
+  backdrop-filter: none !important;
+}
+
+/* Rodapé: os desenhos dos botões são brancos com a letra vazada; o disco escuro atrás mostra letra e contorno */
+html[data-bct] .%Rodape.Barra% img[src*="steaminputglyphs"] {
+  background: #2a2a2a;
+  border-radius: 999px;
+  border: 1px solid #2a2a2a;
+}
+
+html[data-bct] .%Biblioteca.Raiz% .%Paginas.Linha% img[src*="steaminputglyphs"] {
+  background: #2a2a2a;
+  border-radius: 6px;
+}
+
+html[data-bct] .%Rodape.Barra% svg path {
+  fill: var(--bct-fundo);
+}
+
+html[data-bct] .%Rodape.Barra% svg path:first-child {
+  fill: var(--bct-texto);
+}
+
+/* Card sem arte: o nome fica sobre a capa azul-escura do Steam */
+html[data-bct] .%Cartao.Capa% > span {
+  color: #fff;
+}
+
 html[data-bct] .%Biblioteca.Raiz% .abasbc-grupo {
   color: var(--bct-texto);
 }

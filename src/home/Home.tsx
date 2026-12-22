@@ -197,6 +197,7 @@ function Ps5(p: P) {
       <Focusable className="bct-ps5-topo" flow-children="row">
         <Botao cls="bct-ps5-aba bct-on" onClick={a.biblioteca} desc="Biblioteca">Jogos</Botao>
         <Botao cls="bct-ps5-aba" onClick={a.midia} desc="Mídia">Mídia</Botao>
+        <Botao cls="bct-ps5-aba" onClick={a.favoritos} desc="Favoritos">Favoritos</Botao>
         <div className="bct-hp-mola" />
         {p.aviso}
         <Botao cls="bct-ps5-ic" onClick={a.pesquisar} desc="Pesquisar"><Ic.lupa /></Botao>
@@ -251,6 +252,7 @@ function Xbox(p: P) {
         </Botao>
         <div className="bct-xbox-icones">
           <Botao cls="bct-xbox-ic" onClick={a.biblioteca} desc="Biblioteca"><Ic.livros /></Botao>
+          <Botao cls="bct-xbox-ic" onClick={a.favoritos} desc="Favoritos"><Ic.estrela /></Botao>
           <Botao cls="bct-xbox-ic" onClick={a.loja} desc="Loja"><Ic.grade /></Botao>
           <Botao cls="bct-xbox-ic" onClick={a.pesquisar} desc="Pesquisar"><Ic.lupa /></Botao>
           <Botao cls="bct-xbox-ic" onClick={a.configuracoes} desc="Configurações"><Ic.engrenagem /></Botao>
@@ -288,6 +290,7 @@ function Xbox(p: P) {
 /* ------------------------------------------------------------------ Switch 2 */
 const DOCA: { ic: () => ReactNode; cor: string; nome: string; acao: keyof Contexto["acoes"] }[] = [
   { ic: Ic.biblioteca, cor: "#e60012", nome: "Biblioteca", acao: "biblioteca" },
+  { ic: Ic.estrela, cor: "#e0a800", nome: "Favoritos", acao: "favoritos" },
   { ic: Ic.balao, cor: "#f39800", nome: "Amigos", acao: "amigos" },
   { ic: Ic.sacola, cor: "#e83f3f", nome: "Loja", acao: "loja" },
   { ic: Ic.imagem, cor: "#2f6fd6", nome: "Álbum", acao: "midia" },
@@ -345,6 +348,7 @@ function Prisma(p: P) {
       <Focusable className="bct-pr-vidro bct-pr-doca" flow-children="column">
         <Botao cls="bct-pr-ic bct-on" onClick={() => focar(".bct-pr .bct-hp-item.bct-sel")} desc="Início"><Ic.casa /></Botao>
         <Botao cls="bct-pr-ic" onClick={a.biblioteca} desc="Biblioteca"><Ic.grade /></Botao>
+        <Botao cls="bct-pr-ic" onClick={a.favoritos} desc="Favoritos"><Ic.estrela /></Botao>
         <Botao cls="bct-pr-ic" onClick={a.loja} desc="Loja"><Ic.sacola /></Botao>
         <Botao cls="bct-pr-ic" onClick={a.pesquisar} desc="Pesquisar"><Ic.lupa /></Botao>
         <i className="bct-pr-sep" />

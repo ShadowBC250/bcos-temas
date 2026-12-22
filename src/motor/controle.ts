@@ -12,6 +12,7 @@ import { marcarMenu } from "../home/menu";
 import { desligarBiblioteca } from "../home/biblioteca";
 import { desligarNexo } from "../home/nexo";
 import { limparCache } from "./seletores";
+import { buscarClasses } from "./classes";
 import { limparCacheBase } from "./injetor";
 import { CONFIG_PADRAO, Config, Janela } from "./tipos";
 
@@ -152,6 +153,13 @@ export async function iniciar(): Promise<void> {
   }
   aplicarTudo();
   pararEvento = aoCriarJanela(aplicarTudo);
+  if (diag.relatorio.faltando.length)
+    void buscarClasses().then((novas) => {
+      if (!novas || encerrado) return;
+      limparCache();
+      limparCacheBase();
+      aplicarTudo();
+    });
   retentarFaltando(0);
   timerEstavel = setTimeout(() => void call("marcar_estavel"), 30_000);
 }
@@ -160,6 +168,7 @@ export async function iniciar(): Promise<void> {
  * No boot o plugin pode carregar antes de o Steam ter montado alguns módulos (biblioteca, menu): as classes
  * ainda não existem e as regras delas saem. Enquanto faltar alguma, tenta de novo (5 s, 15 s, 30 s, 1 min, 2 min, 5 min).
  */
+let encerrado = false;
 let timerRetentar: ReturnType<typeof setTimeout> | null = null;
 const ESPERAS = [5_000, 15_000, 30_000, 60_000, 120_000, 300_000];
 function retentarFaltando(i: number): void {
@@ -175,6 +184,7 @@ function retentarFaltando(i: number): void {
 }
 
 export function encerrar(): void {
+  encerrado = true;
   pararEvento?.();
   if (timerEstavel) clearTimeout(timerEstavel);
   desligarTelas();

@@ -9,6 +9,7 @@
  */
 import { findClassModule } from "@decky/ui";
 import { SELETORES } from "../gerado/temas";
+import { classeAchada } from "./classes";
 
 const PLACEHOLDER = /%([A-Za-z0-9_]+)\.([A-Za-z0-9_]+)%/g;
 const cache = new Map<string, string | null>();
@@ -29,6 +30,7 @@ export function resolverNome(nome: string): string | null {
       classe = null;
     }
   }
+  classe ??= classeAchada(nome); // Steam novo: classe sem nome, achada pelo código (classes.ts)
   // Só guarda o que achou: no boot alguns módulos ainda não existem e serão procurados de novo depois.
   if (classe) cache.set(nome, classe);
   else faltou.set(nome, Date.now());

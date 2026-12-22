@@ -52,6 +52,7 @@ The interface text is in Brazilian Portuguese.
 
 **Screens**
 - **Own Home** for each theme: recent games row, featured game art, clock and shortcuts.
+- **Favorites shortcut** on the Home of all 4 themes: goes straight to Steam's Favorites collection.
 - **Steam Library** in the theme's style: square cards with the game's art and logo, 8 per row, themed focus ring.
   Tabs and collections from other plugins (e.g. Abas de Consoles) keep working.
 - **Single game page**: "Play" and the options (controller, properties, achievements, screenshots, favorites,
@@ -64,6 +65,7 @@ The interface text is in Brazilian Portuguese.
   updates are available and opens the list of games and emulators, to update one at a time.
 - **Your plugins' options**: "More options", at the end of the game's "•••" menu, brings what other plugins add to
   Steam's menu (e.g. SteamGridDB's "Change Game Artwork..."), in the theme's style.
+  On the December 2026 Steam client this option is hidden for now.
 - Steam's **side menu** follows the theme.
 - **Loading screen** when a game starts: the game's card with a spinning ring, gone when the game opens.
 

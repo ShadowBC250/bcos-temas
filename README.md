@@ -51,6 +51,7 @@ em loop.
 
 **Telas**
 - **Home própria** de cada tema: fileira de jogos recentes, arte do jogo em destaque, relógio e atalhos (no Prisma, a barra lateral de ícones também é navegável pelo controle).
+- **Atalho Favoritos** na Home dos 4 temas: abre direto a coleção Favoritos do Steam.
 - **Biblioteca do Steam** no estilo do tema: cards quadrados com a arte e o logo do jogo, 8 por linha (7 no Prisma), contorno de
   foco do tema. Continua funcionando com as abas e coleções de outros plugins (ex.: Abas de Consoles).
 - **Página do jogo** única: "Jogar" e as opções (controle, propriedades, conquistas, capturas, favoritos,
@@ -65,6 +66,7 @@ em loop.
   atualizações há e abre a lista de jogos e emuladores, para atualizar um por vez.
 - **Opções dos seus plugins**: "Mais opções", no fim do "•••" do jogo, traz o que outros plugins põem no menu do
   Steam (ex.: "Alterar Arte do Jogo..." do SteamGridDB), com o visual do tema.
+  Na Steam de dezembro/2026 essa opção fica escondida por enquanto.
 - **Menu lateral** do Steam com o tema.
 - **Tela de carregamento** ao abrir um jogo: o card do jogo com um anel girando, que some quando o jogo abre.
 
